@@ -474,7 +474,6 @@
       margin-bottom: 46px;
     }
 
-    /* Interactive Build Stage Banner (No right-side circle box) */
     .build-banner {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -625,23 +624,23 @@
 
     .motion-reveal {
       opacity: 0;
-      transform: translate3d(0, 40px, 0) scale(0.98);
+      transform: translate3d(0, calc(40px + var(--scroll-motion, 0px)), 0) scale(0.98);
       transition: opacity 0.88s cubic-bezier(0.22, 1, 0.36, 1), transform 0.88s cubic-bezier(0.22, 1, 0.36, 1);
       transition-delay: var(--delay, 0ms);
       will-change: transform, opacity;
     }
 
     .motion-reveal.slide-x-left {
-      transform: translate3d(-44px, 16px, 0);
+      transform: translate3d(-44px, calc(16px + var(--scroll-motion, 0px)), 0);
     }
 
     .motion-reveal.slide-x-right {
-      transform: translate3d(44px, 16px, 0);
+      transform: translate3d(44px, calc(16px + var(--scroll-motion, 0px)), 0);
     }
 
     .motion-reveal.shown {
       opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
+      transform: translate3d(0, var(--scroll-motion, 0px), 0) scale(1);
     }
 
     .sec-head {
@@ -806,6 +805,23 @@
       border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 7px;
+    }
+
+    /* About Us Box */
+    .about-panel {
+      background: linear-gradient(150deg, rgba(56, 189, 248, 0.1), rgba(245, 158, 11, 0.09), rgba(11, 17, 32, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      backdrop-filter: blur(16px);
+    }
+
+    .founder-badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fcd34d;
+      margin-bottom: 8px;
     }
 
     /* Contact & Social Section */
@@ -1048,6 +1064,7 @@
       <nav class="nav-menu" id="navMenu">
         <a href="#services">Services</a>
         <a href="#projects">Our Projects</a>
+        <a href="#about">About Us</a>
         <a href="#contact">Contact</a>
         <button class="replay-link" id="replayIntroBtn" type="button">Replay Intro</button>
         <a href="#contact" class="btn btn-primary">Get a Website</a>
@@ -1242,7 +1259,29 @@
       </div>
     </section>
 
-    <!-- Contact & Social Media -->
+    <!-- About Us -->
+    <section id="about">
+      <div class="container">
+        <div class="sec-head motion-reveal">
+          <span class="sec-kicker">Who We Are</span>
+          <h2>About Us</h2>
+          <p>The studio behind the craft and the founder leading every build.</p>
+        </div>
+
+        <div class="about-panel motion-reveal">
+          <span class="founder-badge">Founder &amp; CEO — Amiru Chanthila</span>
+          <h3 style="font-size: 1.5rem; margin-bottom: 10px;">Siravis Web Studio</h3>
+          <p style="color: #e2e8f0; margin-bottom: 12px;">
+            Founded and led by <strong>Amiru Chanthila</strong>, Siravis Web Studio focuses on creating sharp, responsive, and visually engaging websites for businesses, creators, and modern brands.
+          </p>
+          <p style="color: var(--muted); font-size: 0.94rem;">
+            Every website is approached with hands-on attention to layout flow, motion timing, and clean front-end craft so each launch feels distinct and purposeful.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Social Section -->
     <section id="contact">
       <div class="container contact-split">
         <div class="contact-info-box motion-reveal slide-x-left">
@@ -1354,6 +1393,7 @@
       setTimeout(() => {
         introScreen.classList.add('hide');
         document.body.classList.remove('intro-active');
+        evaluateScrollAnimations();
       }, 280);
     }
 
@@ -1365,7 +1405,6 @@
       document.body.classList.add('intro-active');
 
       clearInterval(timerId);
-      // ~5.5 seconds smooth cinematic progression
       timerId = setInterval(() => {
         pctValue += 2;
         if (pctValue >= 100) {
@@ -1386,15 +1425,47 @@
 
     playIntro();
 
-    // 2. Continuous Scroll Progress & Parallax Lights
+    // 2. Continuous Scroll Progress, Parallax Lights & Always-Active Scroll Motion
     const rootStyle = document.documentElement.style;
-    window.addEventListener('scroll', () => {
+    const motionEls = Array.from(document.querySelectorAll('.motion-reveal'));
+
+    function evaluateScrollAnimations() {
       const sy = window.scrollY;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const vh = window.innerHeight;
+      const max = document.documentElement.scrollHeight - vh;
       const ratio = max > 0 ? Math.min(Math.max(sy / max, 0), 1) : 0;
+
       rootStyle.setProperty('--scroll-p', ratio.toFixed(4));
       rootStyle.setProperty('--scroll-pct', `${(ratio * 100).toFixed(2)}%`);
+
+      motionEls.forEach((el, idx) => {
+        const rect = el.getBoundingClientRect();
+        const inViewport = rect.top < vh * 0.94 && rect.bottom > vh * 0.04;
+        if (inViewport) {
+          el.classList.add('shown');
+          const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+          const dir = idx % 2 === 0 ? 1 : -1;
+          const shiftPx = Math.max(-14, Math.min(14, centerOffset * 18 * dir));
+          el.style.setProperty('--scroll-motion', `${shiftPx.toFixed(1)}px`);
+        } else {
+          el.classList.remove('shown');
+        }
+      });
+    }
+
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+      if (!scrollTicking) {
+        requestAnimationFrame(() => {
+          evaluateScrollAnimations();
+          scrollTicking = false;
+        });
+        scrollTicking = true;
+      }
     }, { passive: true });
+
+    window.addEventListener('resize', evaluateScrollAnimations, { passive: true });
+    evaluateScrollAnimations();
 
     // 3. Continuous Ambient Canvas Motion
     const ambCanvas = document.getElementById('ambientCanvas');
@@ -1513,20 +1584,7 @@
       a.addEventListener('click', () => navMenu.classList.remove('open'));
     });
 
-    // 8. Scroll Reveal Choreography
-    const motionEls = document.querySelectorAll('.motion-reveal');
-    const ioObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('shown');
-          ioObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -28px 0px' });
-
-    motionEls.forEach(el => ioObserver.observe(el));
-
-    // 9. Our Projects Filter
+    // 8. Our Projects Filter
     const filterTabs = document.querySelectorAll('.filter-tab');
     const projCards = document.querySelectorAll('.proj-card');
 
@@ -1545,7 +1603,7 @@
       });
     });
 
-    // 10. Inquiry Form
+    // 9. Inquiry Form
     const websiteInquiryForm = document.getElementById('websiteInquiryForm');
     const formFeedback = document.getElementById('formFeedback');
 
