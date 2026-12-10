@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siravis Web Studio — High-Craft Web, Motion & Interactive Systems</title>
-  <meta name="description" content="Siravis Web Studio builds high-impact animated websites, interactive prototypes, and modern web experiences." />
+  <title>Siravis Web Studio — Flagship Web, Motion & Interactive Systems</title>
+  <meta name="description" content="Siravis Web Studio builds flagship animated websites, interactive prototypes, and modern digital experiences." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #04060c;
-      --surface: rgba(12, 18, 34, 0.74);
-      --surface-2: rgba(18, 26, 48, 0.88);
+      --surface: rgba(12, 18, 35, 0.76);
+      --surface-2: rgba(18, 27, 50, 0.9);
       --border: rgba(148, 163, 184, 0.15);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -22,6 +22,7 @@
       --pink: #ec4899;
       --emerald: #10b981;
       --scroll-p: 0%;
+      --parallax-y: 0px;
     }
 
     * {
@@ -38,6 +39,10 @@
       overflow-x: hidden;
     }
 
+    body.intro-locked {
+      overflow: hidden;
+    }
+
     h1, h2, h3, .brand-font {
       font-family: 'Space Grotesk', 'Inter', sans-serif;
       letter-spacing: -0.03em;
@@ -48,21 +53,191 @@
       text-decoration: none;
     }
 
-    /* Scroll Progress Bar */
-    .scroll-progress {
+    /* =========================================
+       1. CINEMATIC INTRO OVERLAY
+    ========================================= */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(34, 211, 238, 0.18), transparent 48%),
+        radial-gradient(circle at 75% 25%, rgba(168, 85, 247, 0.16), transparent 50%),
+        #03050a;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.75s ease;
+    }
+
+    .intro-overlay.dismissed {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .intro-scanline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--violet), transparent);
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.75);
+      animation: scanSweep 2.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes scanSweep {
+      0% { top: 12%; opacity: 0.2; }
+      50% { top: 88%; opacity: 0.95; }
+      100% { top: 12%; opacity: 0.2; }
+    }
+
+    .intro-box {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .intro-emblem-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 24px;
+      display: grid;
+      place-items: center;
+    }
+
+    .intro-halo {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      background: conic-gradient(from 0deg, var(--cyan), var(--blue), var(--violet), var(--pink), var(--cyan));
+      animation: spinHalo 3.2s linear infinite;
+      filter: blur(1px);
+    }
+
+    .intro-halo::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 23px;
+      background: #060913;
+    }
+
+    .intro-letter {
+      position: relative;
+      z-index: 2;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff, var(--cyan), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes spinHalo {
+      to { transform: rotate(360deg); }
+    }
+
+    .intro-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+      opacity: 0;
+      animation: introRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+
+    .intro-title {
+      font-size: clamp(2.2rem, 6vw, 4.1rem);
+      line-height: 1.05;
+      margin-bottom: 14px;
+      opacity: 0;
+      animation: introRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+    }
+
+    .intro-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 500px;
+      margin: 0 auto 28px;
+      opacity: 0;
+      animation: introRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+    }
+
+    @keyframes introRise {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    .intro-progress-wrap {
+      max-width: 340px;
+      margin: 0 auto 24px;
+      opacity: 0;
+      animation: introRise 0.8s ease 0.5s forwards;
+    }
+
+    .intro-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 7px;
+      font-weight: 600;
+    }
+
+    .intro-bar-track {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+
+    .intro-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet));
+      transition: width 0.08s linear;
+    }
+
+    .intro-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: introRise 0.8s ease 0.6s forwards;
+    }
+
+    /* =========================================
+       2. SCROLL PROGRESS & AMBIENT CANVAS
+    ========================================= */
+    .scroll-beam {
       position: fixed;
       top: 0;
       left: 0;
       width: var(--scroll-p);
       height: 3px;
-      z-index: 100;
+      z-index: 120;
       background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet), var(--pink));
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.8);
-      transition: width 0.08s linear;
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.85);
     }
 
-    /* Fullscreen Interactive Particle Canvas */
-    #particleCanvas {
+    #motionCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -71,54 +246,55 @@
       pointer-events: none;
     }
 
-    /* Aurora Backdrops */
-    .aurora-layer {
+    .parallax-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
+      transform: translateY(var(--parallax-y));
+      will-change: transform;
     }
 
-    .aurora {
+    .blob {
       position: absolute;
       border-radius: 50%;
-      filter: blur(110px);
+      filter: blur(115px);
       opacity: 0.34;
       mix-blend-mode: screen;
-      animation: auroraDrift 16s ease-in-out infinite alternate;
+      animation: blobFloat 15s ease-in-out infinite alternate;
     }
 
-    .aurora-a {
-      width: 520px;
-      height: 520px;
-      top: -140px;
-      left: -110px;
-      background: radial-gradient(circle, rgba(34, 211, 238, 0.65), transparent 70%);
+    .blob-1 {
+      width: 540px;
+      height: 540px;
+      top: -130px;
+      left: -120px;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.65), transparent 72%);
     }
 
-    .aurora-b {
-      width: 560px;
-      height: 560px;
-      top: 15%;
+    .blob-2 {
+      width: 580px;
+      height: 580px;
+      top: 18%;
       right: -160px;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.55), transparent 70%);
-      animation-delay: -6s;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.58), transparent 72%);
+      animation-delay: -5s;
     }
 
-    .aurora-c {
-      width: 460px;
-      height: 460px;
+    .blob-3 {
+      width: 480px;
+      height: 480px;
       bottom: -120px;
-      left: 22%;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.5), transparent 70%);
-      animation-delay: -11s;
+      left: 20%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.52), transparent 72%);
+      animation-delay: -10s;
     }
 
-    @keyframes auroraDrift {
-      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-      50% { transform: translate(45px, -30px) scale(1.1) rotate(8deg); }
-      100% { transform: translate(-30px, 35px) scale(0.95) rotate(-6deg); }
+    @keyframes blobFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, -28px) scale(1.08); }
+      100% { transform: translate(-28px, 32px) scale(0.95); }
     }
 
     .container {
@@ -130,13 +306,15 @@
       padding: 0 22px;
     }
 
-    /* Header */
+    /* =========================================
+       3. HEADER & BUTTONS
+    ========================================= */
     header {
       position: sticky;
       top: 0;
-      z-index: 60;
+      z-index: 70;
       backdrop-filter: blur(18px);
-      background: rgba(4, 6, 12, 0.72);
+      background: rgba(4, 6, 12, 0.74);
       border-bottom: 1px solid var(--border);
     }
 
@@ -156,7 +334,7 @@
       font-size: 1.12rem;
     }
 
-    .brand-logo {
+    .brand-badge {
       position: relative;
       width: 40px;
       height: 40px;
@@ -167,31 +345,31 @@
       color: #04060c;
       font-weight: 800;
       font-size: 1.05rem;
-      box-shadow: 0 0 28px rgba(34, 211, 238, 0.45);
       overflow: hidden;
+      box-shadow: 0 0 26px rgba(34, 211, 238, 0.42);
     }
 
-    .brand-logo::before {
+    .brand-badge::before {
       content: "";
       position: absolute;
-      width: 160%;
-      height: 160%;
-      background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.75), transparent 40%);
-      animation: logoSweep 3.4s linear infinite;
+      width: 170%;
+      height: 170%;
+      background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.8), transparent 40%);
+      animation: logoSpin 3.6s linear infinite;
     }
 
-    .brand-logo span {
+    .brand-badge span {
       position: relative;
       z-index: 2;
     }
 
-    @keyframes logoSweep {
+    @keyframes logoSpin {
       to { transform: rotate(360deg); }
     }
 
     .brand-sub {
       display: block;
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       font-weight: 600;
       color: var(--muted);
       letter-spacing: 0.08em;
@@ -202,18 +380,25 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
-      font-size: 0.92rem;
+      gap: 24px;
+      font-size: 0.91rem;
       color: var(--muted);
     }
 
-    .nav-links a:not(.btn) {
+    .nav-links a:not(.btn),
+    .replay-btn {
       position: relative;
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
       padding: 4px 0;
       transition: color 0.2s ease;
     }
 
-    .nav-links a:not(.btn)::after {
+    .nav-links a:not(.btn)::after,
+    .replay-btn::after {
       content: "";
       position: absolute;
       left: 0;
@@ -224,16 +409,17 @@
       transition: width 0.25s ease;
     }
 
-    .nav-links a:not(.btn):hover {
+    .nav-links a:not(.btn):hover,
+    .replay-btn:hover {
       color: var(--text);
     }
 
-    .nav-links a:not(.btn):hover::after {
+    .nav-links a:not(.btn):hover::after,
+    .replay-btn:hover::after {
       width: 100%;
     }
 
     .btn {
-      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -252,17 +438,17 @@
       background-size: 180% 180%;
       color: #ffffff;
       box-shadow: 0 10px 30px rgba(59, 130, 246, 0.35);
-      animation: btnGradient 5s ease infinite alternate;
+      animation: btnShift 5s ease infinite alternate;
     }
 
-    @keyframes btnGradient {
+    @keyframes btnShift {
       0% { background-position: 0% 50%; }
       100% { background-position: 100% 50%; }
     }
 
     .btn-primary:hover {
       transform: translateY(-2px) scale(1.01);
-      box-shadow: 0 16px 38px rgba(34, 211, 238, 0.42);
+      box-shadow: 0 16px 38px rgba(34, 211, 238, 0.45);
     }
 
     .btn-ghost {
@@ -289,9 +475,11 @@
       cursor: pointer;
     }
 
-    /* Hero */
+    /* =========================================
+       4. HERO & KINETIC STAGE
+    ========================================= */
     .hero {
-      padding: 86px 0 64px;
+      padding: 84px 0 64px;
     }
 
     .hero-grid {
@@ -301,7 +489,7 @@
       align-items: center;
     }
 
-    .live-badge {
+    .live-pill {
       display: inline-flex;
       align-items: center;
       gap: 9px;
@@ -313,19 +501,18 @@
       font-size: 0.82rem;
       font-weight: 500;
       margin-bottom: 22px;
-      animation: popIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .beacon {
+    .pulse-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--cyan);
       box-shadow: 0 0 12px var(--cyan);
-      animation: beaconPulse 1.8s infinite;
+      animation: dotPulse 1.8s infinite;
     }
 
-    @keyframes beaconPulse {
+    @keyframes dotPulse {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.45); opacity: 0.55; }
     }
@@ -334,16 +521,15 @@
       font-size: clamp(2.5rem, 5.4vw, 4.35rem);
       line-height: 1.04;
       margin-bottom: 20px;
-      animation: popIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
     }
 
-    .word-cycle-wrap {
+    .kinetic-word {
       display: inline-block;
-      min-width: 240px;
+      min-width: 230px;
       background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.24s ease, transform 0.24s ease;
     }
 
     .hero p {
@@ -351,25 +537,22 @@
       font-size: 1.06rem;
       max-width: 600px;
       margin-bottom: 30px;
-      animation: popIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 38px;
-      animation: popIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+      margin-bottom: 36px;
     }
 
-    .hero-metrics {
+    .hero-stats {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
-      animation: popIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
     }
 
-    .metric-card {
+    .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 15px;
@@ -378,41 +561,37 @@
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .metric-card:hover {
+    .stat-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(34, 211, 238, 0.45);
+      border-color: rgba(34, 211, 238, 0.48);
     }
 
-    .metric-num {
+    .stat-val {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.28rem;
+      font-size: 1.25rem;
       font-weight: 700;
-      color: #ffffff;
     }
 
-    .metric-txt {
+    .stat-lbl {
       font-size: 0.79rem;
       color: var(--muted);
     }
 
-    /* Interactive Studio Stage */
-    .stage-shell {
-      position: relative;
+    .stage-frame {
       border-radius: 22px;
       padding: 1.5px;
       background: linear-gradient(135deg, rgba(34, 211, 238, 0.75), rgba(168, 85, 247, 0.55), rgba(236, 72, 153, 0.5));
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), 0 0 50px rgba(34, 211, 238, 0.14);
-      animation: popIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
       transform-style: preserve-3d;
     }
 
-    .stage-body {
+    .stage-glass {
       background: rgba(7, 11, 22, 0.94);
       border-radius: 20.5px;
       padding: 20px;
     }
 
-    .stage-bar {
+    .stage-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -422,13 +601,13 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .mode-tabs {
+    .stage-tabs {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
     }
 
-    .mode-btn {
+    .stage-tab {
       padding: 5px 11px;
       border-radius: 8px;
       border: 1px solid var(--border);
@@ -440,15 +619,15 @@
       transition: all 0.2s ease;
     }
 
-    .mode-btn.active {
+    .stage-tab.active {
       background: rgba(34, 211, 238, 0.16);
       border-color: rgba(34, 211, 238, 0.6);
       color: #ffffff;
     }
 
-    .visual-viewport {
+    .stage-canvas {
       position: relative;
-      height: 248px;
+      height: 246px;
       border-radius: 15px;
       overflow: hidden;
       border: 1px solid rgba(148, 163, 184, 0.14);
@@ -458,8 +637,7 @@
       margin-bottom: 16px;
     }
 
-    /* Mode 1: Motion Core */
-    .visual-scene {
+    .scene {
       position: absolute;
       inset: 0;
       display: grid;
@@ -470,155 +648,153 @@
       transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .visual-scene.active {
+    .scene.active {
       opacity: 1;
       transform: scale(1);
       pointer-events: auto;
     }
 
-    .gyro-ring {
+    .ring {
       position: absolute;
       border-radius: 50%;
       border: 1px solid rgba(34, 211, 238, 0.35);
     }
 
-    .gyro-1 {
+    .ring-a {
       width: 150px;
       height: 150px;
       border-top-color: var(--cyan);
       border-right-color: var(--cyan);
-      animation: gyroSpin 5s linear infinite;
+      animation: orbitSpin 5s linear infinite;
     }
 
-    .gyro-2 {
+    .ring-b {
       width: 196px;
       height: 196px;
       border-style: dashed;
       border-color: rgba(168, 85, 247, 0.45);
-      animation: gyroSpin 11s linear infinite reverse;
+      animation: orbitSpin 11s linear infinite reverse;
     }
 
-    .gyro-3 {
+    .ring-c {
       width: 238px;
       height: 238px;
       border-color: rgba(59, 130, 246, 0.22);
-      animation: gyroPulse 3.6s ease-in-out infinite;
+      animation: ringBreath 3.6s ease-in-out infinite;
     }
 
-    @keyframes gyroSpin {
+    @keyframes orbitSpin {
       to { transform: rotate(360deg); }
     }
 
-    @keyframes gyroPulse {
+    @keyframes ringBreath {
       0%, 100% { transform: scale(0.96); opacity: 0.45; }
       50% { transform: scale(1.03); opacity: 0.9; }
     }
 
-    .center-badge {
+    .stage-core {
       position: relative;
       z-index: 3;
       text-align: center;
       padding: 14px 20px;
       border-radius: 14px;
-      background: rgba(10, 16, 32, 0.88);
+      background: rgba(10, 16, 32, 0.9);
       border: 1px solid rgba(34, 211, 238, 0.5);
       box-shadow: 0 0 32px rgba(34, 211, 238, 0.22);
     }
 
-    .center-badge strong {
+    .stage-core strong {
       display: block;
       font-family: 'Space Grotesk', sans-serif;
       font-size: 1rem;
-      letter-spacing: 0.02em;
     }
 
-    .center-badge small {
+    .stage-core small {
       color: #67e8f9;
       font-size: 0.75rem;
     }
 
-    /* Mode 2: Equalizer / Motion Bars */
-    .wave-bars {
+    .bars {
       display: flex;
       align-items: flex-end;
       gap: 9px;
       height: 120px;
     }
 
-    .wave-bars span {
+    .bars span {
       width: 12px;
       height: 30%;
       border-radius: 999px;
       background: linear-gradient(to top, var(--blue), var(--cyan), var(--pink));
-      animation: eqBounce 1.1s ease-in-out infinite alternate;
+      animation: barWave 1.1s ease-in-out infinite alternate;
     }
 
-    .wave-bars span:nth-child(2) { animation-delay: 0.12s; }
-    .wave-bars span:nth-child(3) { animation-delay: 0.24s; }
-    .wave-bars span:nth-child(4) { animation-delay: 0.36s; }
-    .wave-bars span:nth-child(5) { animation-delay: 0.48s; }
-    .wave-bars span:nth-child(6) { animation-delay: 0.6s; }
-    .wave-bars span:nth-child(7) { animation-delay: 0.72s; }
-    .wave-bars span:nth-child(8) { animation-delay: 0.84s; }
+    .bars span:nth-child(2) { animation-delay: 0.12s; }
+    .bars span:nth-child(3) { animation-delay: 0.24s; }
+    .bars span:nth-child(4) { animation-delay: 0.36s; }
+    .bars span:nth-child(5) { animation-delay: 0.48s; }
+    .bars span:nth-child(6) { animation-delay: 0.6s; }
+    .bars span:nth-child(7) { animation-delay: 0.72s; }
+    .bars span:nth-child(8) { animation-delay: 0.84s; }
 
-    @keyframes eqBounce {
+    @keyframes barWave {
       0% { height: 22%; filter: hue-rotate(0deg); }
       100% { height: 100%; filter: hue-rotate(45deg); }
     }
 
-    /* Mode 3: Speed Lines / Warp */
-    .warp-grid {
+    .grid-flow {
       width: 100%;
       height: 100%;
-      background:
-        repeating-linear-gradient(
-          90deg,
-          transparent 0px,
-          transparent 38px,
-          rgba(34, 211, 238, 0.14) 39px,
-          transparent 40px
-        );
-      animation: warpSlide 1.8s linear infinite;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 38px,
+        rgba(34, 211, 238, 0.15) 39px,
+        transparent 40px
+      );
+      animation: flowMove 1.8s linear infinite;
       display: grid;
       place-items: center;
     }
 
-    @keyframes warpSlide {
+    @keyframes flowMove {
       from { background-position: 0 0; }
       to { background-position: 80px 0; }
     }
 
-    .stage-footer {
+    .stage-bottom {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
-    .stage-stat {
+    .stage-box {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 11px 14px;
     }
 
-    .stage-stat .label {
+    .stage-box .k {
       font-size: 0.73rem;
       color: var(--muted);
     }
 
-    .stage-stat .val {
+    .stage-box .v {
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
       font-size: 0.94rem;
     }
 
-    /* Marquee */
+    /* =========================================
+       5. MARQUEE & SCROLL-REVEAL SECTIONS
+    ========================================= */
     .marquee {
       position: relative;
       z-index: 2;
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      background: rgba(8, 13, 25, 0.72);
+      background: rgba(8, 13, 25, 0.74);
       backdrop-filter: blur(12px);
       padding: 15px 0;
       overflow: hidden;
@@ -628,14 +804,14 @@
       display: flex;
       gap: 36px;
       width: max-content;
-      animation: scrollMarquee 24s linear infinite;
+      animation: marqueeRun 24s linear infinite;
     }
 
     .marquee:hover .marquee-track {
       animation-play-state: paused;
     }
 
-    .marquee-pill {
+    .marquee-item {
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -645,41 +821,29 @@
       white-space: nowrap;
     }
 
-    .marquee-pill .dot-c {
+    .marquee-item .accent-dot {
       color: var(--cyan);
     }
 
-    @keyframes scrollMarquee {
+    @keyframes marqueeRun {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    /* Sections */
     section {
       padding: 84px 0;
     }
 
-    .reveal {
+    .scroll-reveal {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-      transition-delay: var(--d, 0ms);
+      transform: translateY(34px) scale(0.985);
+      transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1), transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--delay, 0ms);
     }
 
-    .reveal.show {
+    .scroll-reveal.in-view {
       opacity: 1;
-      transform: translateY(0);
-    }
-
-    @keyframes popIn {
-      from {
-        opacity: 0;
-        transform: translateY(22px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      transform: translateY(0) scale(1);
     }
 
     .section-head {
@@ -724,7 +888,6 @@
       gap: 22px;
     }
 
-    /* Spotlight Cards */
     .fx-card {
       --rx: 50%;
       --ry: 50%;
@@ -790,7 +953,6 @@
       font-size: 0.93rem;
     }
 
-    /* Filter Chips */
     .filter-row {
       display: flex;
       flex-wrap: wrap;
@@ -853,7 +1015,7 @@
       border-radius: 7px;
     }
 
-    .step-num {
+    .step-code {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 0.85rem;
       font-weight: 700;
@@ -862,7 +1024,6 @@
       display: block;
     }
 
-    /* Founder & Contact */
     .split-grid {
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
@@ -870,16 +1031,16 @@
       align-items: start;
     }
 
-    .founder-box {
+    .founder-card {
       position: relative;
       border-radius: 20px;
       padding: 30px;
-      background: linear-gradient(150deg, rgba(34, 211, 238, 0.14), rgba(168, 85, 247, 0.11), rgba(12, 18, 34, 0.9));
+      background: linear-gradient(150deg, rgba(34, 211, 238, 0.14), rgba(168, 85, 247, 0.11), rgba(12, 18, 35, 0.9));
       border: 1px solid rgba(34, 211, 238, 0.38);
       backdrop-filter: blur(14px);
     }
 
-    .founder-title {
+    .founder-role {
       color: #67e8f9;
       font-size: 0.9rem;
       font-weight: 600;
@@ -984,7 +1145,7 @@
       .menu-toggle {
         display: inline-block;
       }
-      .hero-metrics {
+      .hero-stats {
         grid-template-columns: 1fr;
       }
     }
@@ -995,30 +1156,64 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
-      .reveal {
+      .scroll-reveal {
         opacity: 1;
         transform: none;
+      }
+      .intro-overlay {
+        display: none;
       }
     }
   </style>
 </head>
-<body>
-  <div class="scroll-progress" id="scrollProgress"></div>
-  <canvas id="particleCanvas"></canvas>
+<body class="intro-locked">
+  <!-- Opening Flagship Intro -->
+  <div class="intro-overlay" id="introOverlay" aria-modal="true" role="dialog" aria-label="Siravis Web Studio Intro">
+    <div class="intro-scanline"></div>
+    <div class="intro-box">
+      <div class="intro-emblem-wrap">
+        <div class="intro-halo"></div>
+        <div class="intro-letter">S</div>
+      </div>
 
-  <div class="aurora-layer" aria-hidden="true">
-    <div class="aurora aurora-a"></div>
-    <div class="aurora aurora-b"></div>
-    <div class="aurora aurora-c"></div>
+      <div class="intro-kicker">Siravis Digital Ecosystem</div>
+      <h2 class="intro-title">SIRAVIS WEB STUDIO</h2>
+      <p class="intro-sub">
+        High-craft websites, kinetic motion systems, and interactive prototypes engineered to stand out from the first frame.
+      </p>
+
+      <div class="intro-progress-wrap">
+        <div class="intro-progress-meta">
+          <span>INITIALIZING STUDIO</span>
+          <span id="introPercent">0%</span>
+        </div>
+        <div class="intro-bar-track">
+          <div class="intro-bar-fill" id="introBarFill"></div>
+        </div>
+      </div>
+
+      <div class="intro-actions">
+        <button class="btn btn-primary" id="enterStudioBtn">Enter Studio →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-beam" id="scrollBeam"></div>
+  <canvas id="motionCanvas"></canvas>
+
+  <div class="parallax-bg" id="parallaxBg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
   </div>
 
   <header>
     <div class="container nav">
       <a href="#" class="brand">
-        <div class="brand-logo"><span>S</span></div>
+        <div class="brand-badge"><span>S</span></div>
         <div>
           <span class="brand-font">Siravis Web Studio</span>
-          <span class="brand-sub">Next-Gen Web &amp; Motion Lab</span>
+          <span class="brand-sub">Flagship Web &amp; Motion</span>
         </div>
       </a>
 
@@ -1029,7 +1224,8 @@
         <a href="#work">Work</a>
         <a href="#process">Workflow</a>
         <a href="#ecosystem">Ecosystem</a>
-        <a href="#contact" class="btn btn-primary">Build With Us</a>
+        <button class="replay-btn" id="replayIntroBtn" type="button">Replay Intro</button>
+        <a href="#contact" class="btn btn-primary">Start a Build</a>
       </nav>
     </div>
   </header>
@@ -1039,88 +1235,88 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="live-badge">
-            <span class="beacon"></span>
-            <span>Siravis Web Studio · Kinetic UI, Web &amp; Prototypes</span>
+          <div class="live-pill">
+            <span class="pulse-dot"></span>
+            <span>Flagship Studio · Motion, UI Architecture &amp; Prototypes</span>
           </div>
 
           <h1>
-            Websites with serious <span class="word-cycle-wrap" id="wordCycle">motion</span> &amp; presence.
+            Flagship web builds with real <span class="kinetic-word" id="kineticWord">motion</span> &amp; edge.
           </h1>
 
           <p>
-            Siravis Web Studio builds high-impact websites, smooth interactive animations, and clickable prototypes that make visitors stop, explore, and remember your brand.
+            Siravis Web Studio crafts bold websites, scroll-reactive motion, and interactive prototypes that give brands a distinct, memorable presence online.
           </p>
 
           <div class="hero-actions">
             <a href="#work" class="btn btn-primary">Explore Builds</a>
-            <a href="#contact" class="btn btn-ghost">Start a Project</a>
+            <a href="#contact" class="btn btn-ghost">Launch Your Project</a>
           </div>
 
-          <div class="hero-metrics">
-            <div class="metric-card">
-              <div class="metric-num">60 FPS</div>
-              <div class="metric-txt">Fluid canvas &amp; UI motion</div>
+          <div class="hero-stats">
+            <div class="stat-card">
+              <div class="stat-val">60 FPS</div>
+              <div class="stat-lbl">Scroll &amp; canvas motion</div>
             </div>
-            <div class="metric-card">
-              <div class="metric-num">Fast Turnaround</div>
-              <div class="metric-txt">Rapid interactive prototypes</div>
+            <div class="stat-card">
+              <div class="stat-val">Fast Builds</div>
+              <div class="stat-lbl">Idea to live preview quickly</div>
             </div>
-            <div class="metric-card">
-              <div class="metric-num">GitHub + Vercel</div>
-              <div class="metric-txt">Instant live deployment</div>
+            <div class="stat-card">
+              <div class="stat-val">GitHub + Vercel</div>
+              <div class="stat-lbl">Instant edge deployment</div>
             </div>
           </div>
         </div>
 
-        <!-- Interactive Visual Stage -->
-        <div class="stage-shell" id="heroStage">
-          <div class="stage-body">
-            <div class="stage-bar">
-              <div class="mode-tabs" role="tablist" aria-label="Studio Visual Modes">
-                <button class="mode-btn active" data-scene="orbit">Gyro Core</button>
-                <button class="mode-btn" data-scene="pulse">Motion Bars</button>
-                <button class="mode-btn" data-scene="warp">Speed Grid</button>
+        <!-- Interactive Stage -->
+        <div class="stage-frame" id="stageFrame">
+          <div class="stage-glass">
+            <div class="stage-top">
+              <div class="stage-tabs" role="tablist" aria-label="Motion Stage Modes">
+                <button class="stage-tab active" data-mode="gyro">Gyro Core</button>
+                <button class="stage-tab" data-mode="bars">Motion Bars</button>
+                <button class="stage-tab" data-mode="grid">Speed Grid</button>
               </div>
               <span style="font-size: 0.72rem; color: #34d399; font-weight: 700;">● LIVE FX</span>
             </div>
 
-            <div class="visual-viewport">
-              <div class="visual-scene active" id="scene-orbit">
-                <div class="gyro-ring gyro-3"></div>
-                <div class="gyro-ring gyro-2"></div>
-                <div class="gyro-ring gyro-1"></div>
-                <div class="center-badge">
-                  <strong>SIRAVIS STUDIO</strong>
+            <div class="stage-canvas">
+              <div class="scene active" id="mode-gyro">
+                <div class="ring ring-c"></div>
+                <div class="ring ring-b"></div>
+                <div class="ring ring-a"></div>
+                <div class="stage-core">
+                  <strong>SIRAVIS FLAGSHIP</strong>
                   <small>Interactive Motion System</small>
                 </div>
               </div>
 
-              <div class="visual-scene" id="scene-pulse">
-                <div class="wave-bars" aria-hidden="true">
+              <div class="scene" id="mode-bars">
+                <div class="bars" aria-hidden="true">
                   <span></span><span></span><span></span><span></span>
                   <span></span><span></span><span></span><span></span>
                 </div>
               </div>
 
-              <div class="visual-scene" id="scene-warp">
-                <div class="warp-grid">
-                  <div class="center-badge">
-                    <strong>EDGE VELOCITY</strong>
-                    <small>Instant Load &amp; Smooth Scroll</small>
+              <div class="scene" id="mode-grid">
+                <div class="grid-flow">
+                  <div class="stage-core">
+                    <strong>KINETIC SCROLL</strong>
+                    <small>Parallax Depth &amp; Speed</small>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="stage-footer">
-              <div class="stage-stat">
-                <div class="label">Visual Direction</div>
-                <div class="val">Neon Dark + Glass FX</div>
+            <div class="stage-bottom">
+              <div class="stage-box">
+                <div class="k">Aesthetic</div>
+                <div class="v">Dark Studio + Neon Glow</div>
               </div>
-              <div class="stage-stat">
-                <div class="label">Interactivity</div>
-                <div class="val">Cursor &amp; Scroll Reactive</div>
+              <div class="stage-box">
+                <div class="k">Interaction</div>
+                <div class="v">Scroll &amp; Pointer Reactive</div>
               </div>
             </div>
           </div>
@@ -1131,45 +1327,45 @@
     <!-- Marquee -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <div class="marquee-pill"><span class="dot-c">✦</span> Custom Front-End Websites</div>
-        <div class="marquee-pill"><span class="dot-c">✦</span> Interactive UI &amp; Prototypes</div>
-        <div class="marquee-pill"><span class="dot-c">✦</span> Kinetic Animations &amp; FX</div>
-        <div class="marquee-pill"><span class="dot-c">✦</span> AI Web Interfaces</div>
-        <div class="marquee-pill"><span class="dot-c">✦</span> Siravis Digital Ecosystem</div>
-        <div class="marquee-pill"><span class="dot-c">✦</span> Custom Front-End Websites</div>
-        <div class="marquee-pill"><span class="dot-c">✦</span> Interactive UI &amp; Prototypes</div>
-        <div class="marquee-pill"><span class="dot-c">✦</span> Kinetic Animations &amp; FX</div>
-        <div class="marquee-pill"><span class="dot-c">✦</span> AI Web Interfaces</div>
-        <div class="marquee-pill"><span class="dot-c">✦</span> Siravis Digital Ecosystem</div>
+        <div class="marquee-item"><span class="accent-dot">✦</span> Flagship Front-End Websites</div>
+        <div class="marquee-item"><span class="accent-dot">✦</span> Scroll-Driven Motion &amp; Depth</div>
+        <div class="marquee-item"><span class="accent-dot">✦</span> Interactive UI Prototypes</div>
+        <div class="marquee-item"><span class="accent-dot">✦</span> AI Web Experiences</div>
+        <div class="marquee-item"><span class="accent-dot">✦</span> Siravis Digital Ecosystem</div>
+        <div class="marquee-item"><span class="accent-dot">✦</span> Flagship Front-End Websites</div>
+        <div class="marquee-item"><span class="accent-dot">✦</span> Scroll-Driven Motion &amp; Depth</div>
+        <div class="marquee-item"><span class="accent-dot">✦</span> Interactive UI Prototypes</div>
+        <div class="marquee-item"><span class="accent-dot">✦</span> AI Web Experiences</div>
+        <div class="marquee-item"><span class="accent-dot">✦</span> Siravis Digital Ecosystem</div>
       </div>
     </div>
 
     <!-- Services -->
     <section id="services">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">What We Deliver</span>
-          <h2>Designed to Grab Attention &amp; Hold It</h2>
-          <p>We combine sharp visual hierarchy, responsive layouts, and tactile motion so your site feels modern from second one.</p>
+        <div class="section-head scroll-reveal">
+          <span class="eyebrow">Capabilities</span>
+          <h2>Built to Feel Alive While You Scroll</h2>
+          <p>Structured layouts, responsive breakpoints, and smooth motion cues designed to hold attention from top to bottom.</p>
         </div>
 
         <div class="grid-3">
-          <div class="fx-card reveal" style="--d: 0ms;">
+          <div class="fx-card scroll-reveal" style="--delay: 0ms;">
             <div class="card-icon">⚡</div>
-            <h3>Signature Front-End Sites</h3>
-            <p>Crisp, responsive websites with dynamic hover states, smooth reveals, and clean structure across every screen size.</p>
+            <h3>Signature Front-End Websites</h3>
+            <p>High-contrast web experiences with fluid transitions, crisp typography, and responsive layouts across devices.</p>
           </div>
 
-          <div class="fx-card reveal" style="--d: 100ms;">
+          <div class="fx-card scroll-reveal" style="--delay: 100ms;">
             <div class="card-icon">🎛️</div>
-            <h3>Interactive Prototypes</h3>
-            <p>Clickable web concepts, storefront flows, and product demos that let people test the real feel of an idea fast.</p>
+            <h3>Interactive Web Prototypes</h3>
+            <p>Clickable product concepts, storefront flows, and UI demos built to showcase ideas clearly and fast.</p>
           </div>
 
-          <div class="fx-card reveal" style="--d: 200ms;">
+          <div class="fx-card scroll-reveal" style="--delay: 200ms;">
             <div class="card-icon">✨</div>
-            <h3>Motion &amp; Visual Polish</h3>
-            <p>Ambient glow layers, reactive cards, and smooth transitions that elevate ordinary pages into memorable experiences.</p>
+            <h3>Motion &amp; Visual Direction</h3>
+            <p>Layered glow accents, pointer-reactive cards, and scroll reveals that give pages unmistakable character.</p>
           </div>
         </div>
       </div>
@@ -1178,13 +1374,13 @@
     <!-- Work -->
     <section id="work">
       <div class="container">
-        <div class="section-head reveal">
+        <div class="section-head scroll-reveal">
           <span class="eyebrow">Featured Work</span>
           <h2>Selected Builds &amp; Concepts</h2>
-          <p>Filter projects by focus area to see how Siravis Web Studio approaches web interfaces and product prototypes.</p>
+          <p>Filter by category to explore web architectures across the Siravis creative and software stack.</p>
         </div>
 
-        <div class="filter-row reveal">
+        <div class="filter-row scroll-reveal">
           <button class="chip-btn active" data-filter="all">All Builds</button>
           <button class="chip-btn" data-filter="web">Web &amp; Storefronts</button>
           <button class="chip-btn" data-filter="ai">AI Interfaces</button>
@@ -1192,7 +1388,7 @@
         </div>
 
         <div class="grid-2" id="workGrid">
-          <article class="fx-card work-item reveal" data-cat="ecosystem" style="--d: 0ms;">
+          <article class="fx-card work-card scroll-reveal" data-cat="ecosystem" style="--delay: 0ms;">
             <div class="meta-top">
               <span class="tag-pill">Flagship Hub</span>
               <span style="font-size: 0.78rem; color: var(--muted);">Siravis Core</span>
@@ -1201,50 +1397,50 @@
             <p>Unified brand hub connecting Siravis AI, Siravis Animation, Siravis Web Studio, and Siravis Apps.</p>
             <div class="stack-row">
               <span class="stack-chip">HTML5 / CSS3</span>
-              <span class="stack-chip">Interactive UI</span>
+              <span class="stack-chip">Motion FX</span>
               <span class="stack-chip">Vercel</span>
             </div>
           </article>
 
-          <article class="fx-card work-item reveal" data-cat="ai" style="--d: 90ms;">
+          <article class="fx-card work-card scroll-reveal" data-cat="ai" style="--delay: 90ms;">
             <div class="meta-top">
-              <span class="tag-pill">AI Prototype</span>
-              <span style="font-size: 0.78rem; color: var(--muted);">Interactive</span>
+              <span class="tag-pill">AI Interface</span>
+              <span style="font-size: 0.78rem; color: var(--muted);">Prototype</span>
             </div>
             <h3>Siravis AI Web Experience</h3>
-            <p>Clean, high-focus web interface crafted for prompt workflows, fast responses, and modern dark aesthetics.</p>
+            <p>Clean, high-focus web interface crafted for prompt workflows, fast interactions, and dark studio aesthetics.</p>
             <div class="stack-row">
               <span class="stack-chip">JavaScript</span>
-              <span class="stack-chip">Motion UI</span>
+              <span class="stack-chip">Interactive UI</span>
               <span class="stack-chip">GitHub</span>
             </div>
           </article>
 
-          <article class="fx-card work-item reveal" data-cat="web" style="--d: 180ms;">
+          <article class="fx-card work-card scroll-reveal" data-cat="web" style="--delay: 180ms;">
             <div class="meta-top">
               <span class="tag-pill">Storefront UI</span>
               <span style="font-size: 0.78rem; color: var(--muted);">Responsive</span>
             </div>
             <h3>Supermarket Storefront Prototype</h3>
-            <p>Responsive shopping layout featuring product discovery, clean cards, and interactive shopping cart states.</p>
+            <p>Responsive retail front-end featuring product discovery, clean cards, and interactive shopping cart logic.</p>
             <div class="stack-row">
               <span class="stack-chip">Responsive Grid</span>
               <span class="stack-chip">Cart State</span>
-              <span class="stack-chip">Fast Load</span>
+              <span class="stack-chip">Fast UI</span>
             </div>
           </article>
 
-          <article class="fx-card work-item reveal" data-cat="web" style="--d: 270ms;">
+          <article class="fx-card work-card scroll-reveal" data-cat="web" style="--delay: 270ms;">
             <div class="meta-top">
               <span class="tag-pill">Creator Showcase</span>
               <span style="font-size: 0.78rem; color: var(--muted);">Custom FX</span>
             </div>
             <h3>Creator &amp; Studio Showcases</h3>
-            <p>Bold landing experiences tailored for creators, studios, and digital brands that want instant visual impact.</p>
+            <p>Bold landing experiences tailored for creators, studios, and brands looking for strong visual impact.</p>
             <div class="stack-row">
               <span class="stack-chip">Custom Layout</span>
-              <span class="stack-chip">Scroll FX</span>
-              <span class="stack-chip">Zero-Config Deploy</span>
+              <span class="stack-chip">Scroll Reveals</span>
+              <span class="stack-chip">Instant Deploy</span>
             </div>
           </article>
         </div>
@@ -1254,32 +1450,32 @@
     <!-- Process -->
     <section id="process">
       <div class="container">
-        <div class="section-head reveal">
+        <div class="section-head scroll-reveal">
           <span class="eyebrow">How We Build</span>
-          <h2>From Rough Idea to Live Site</h2>
-          <p>A fast, focused workflow built to move cleanly from concept to a live link people can experience.</p>
+          <h2>Four Steps From Concept to Live</h2>
+          <p>A streamlined build sequence designed to turn raw ideas into a polished, live web experience.</p>
         </div>
 
         <div class="grid-4">
-          <div class="fx-card reveal" style="--d: 0ms;">
-            <span class="step-num">01 / CONCEPT</span>
-            <h3>Define the Vibe</h3>
-            <p>Lock in layout structure, visual tone, and the core message your visitors need immediately.</p>
+          <div class="fx-card scroll-reveal" style="--delay: 0ms;">
+            <span class="step-code">01 / CONCEPT</span>
+            <h3>Shape the Direction</h3>
+            <p>Define layout flow, visual mood, and the core story your visitors see first.</p>
           </div>
-          <div class="fx-card reveal" style="--d: 80ms;">
-            <span class="step-num">02 / PROTOTYPE</span>
-            <h3>Interactive Draft</h3>
-            <p>Assemble responsive sections, navigation flows, and core interactive states early.</p>
+          <div class="fx-card scroll-reveal" style="--delay: 80ms;">
+            <span class="step-code">02 / PROTOTYPE</span>
+            <h3>Build the Core UI</h3>
+            <p>Assemble responsive sections, navigation structure, and interactive states early.</p>
           </div>
-          <div class="fx-card reveal" style="--d: 160ms;">
-            <span class="step-num">03 / MOTION FX</span>
-            <h3>Polish &amp; Depth</h3>
-            <p>Tune hover reactions, reveal timing, glow accents, and spacing so the UI feels alive.</p>
+          <div class="fx-card scroll-reveal" style="--delay: 160ms;">
+            <span class="step-code">03 / MOTION FX</span>
+            <h3>Add Kinetic Polish</h3>
+            <p>Layer scroll reveals, hover glow effects, and smooth timing across sections.</p>
           </div>
-          <div class="fx-card reveal" style="--d: 240ms;">
-            <span class="step-num">04 / DEPLOY</span>
-            <h3>Ship Live</h3>
-            <p>Push cleanly to GitHub and deploy on Vercel for fast, reliable global access.</p>
+          <div class="fx-card scroll-reveal" style="--delay: 240ms;">
+            <span class="step-code">04 / DEPLOY</span>
+            <h3>Ship on Vercel</h3>
+            <p>Push cleanly to GitHub and publish live for fast, zero-config hosting.</p>
           </div>
         </div>
       </div>
@@ -1288,32 +1484,32 @@
     <!-- Ecosystem -->
     <section id="ecosystem">
       <div class="container">
-        <div class="section-head reveal">
+        <div class="section-head scroll-reveal">
           <span class="eyebrow">Siravis Ecosystem</span>
-          <h2>Part of a Connected Vision</h2>
-          <p>Siravis Web Studio works alongside creative, AI, and app initiatives across the Siravis brand.</p>
+          <h2>Connected Across Siravis</h2>
+          <p>Siravis Web Studio operates alongside AI, animation, and app initiatives within the Siravis ecosystem.</p>
         </div>
 
         <div class="grid-2">
-          <div class="fx-card reveal" style="--d: 0ms;">
-            <span class="step-num">WEB ENGINEERING</span>
+          <div class="fx-card scroll-reveal" style="--delay: 0ms;">
+            <span class="step-code">WEB ENGINEERING</span>
             <h3>Siravis Web Studio</h3>
-            <p>Animated websites, responsive front-ends, and interactive prototypes built for speed and visual punch.</p>
+            <p>Animated websites, responsive front-ends, and interactive prototypes built for speed and polish.</p>
           </div>
-          <div class="fx-card reveal" style="--d: 80ms;">
-            <span class="step-num">ARTIFICIAL INTELLIGENCE</span>
+          <div class="fx-card scroll-reveal" style="--delay: 80ms;">
+            <span class="step-code">ARTIFICIAL INTELLIGENCE</span>
             <h3>Siravis AI</h3>
-            <p>AI tools, experiments, and interactive web experiences built through fast iteration.</p>
+            <p>AI tools, experiments, and interactive web workflows built through rapid iteration.</p>
           </div>
-          <div class="fx-card reveal" style="--d: 160ms;">
-            <span class="step-num">3D &amp; STORYTELLING</span>
+          <div class="fx-card scroll-reveal" style="--delay: 160ms;">
+            <span class="step-code">3D &amp; STORYTELLING</span>
             <h3>Siravis Animation</h3>
             <p>Animated shorts, comedy concepts, and visual storytelling crafted with strong pacing.</p>
           </div>
-          <div class="fx-card reveal" style="--d: 240ms;">
-            <span class="step-num">SOFTWARE &amp; TOOLS</span>
+          <div class="fx-card scroll-reveal" style="--delay: 240ms;">
+            <span class="step-code">SOFTWARE &amp; TOOLS</span>
             <h3>Siravis Apps</h3>
-            <p>Lightweight utilities, browser ideas, and custom apps built with a maker mindset.</p>
+            <p>Lightweight utilities, browser ideas, and custom apps built from the ground up.</p>
           </div>
         </div>
       </div>
@@ -1322,38 +1518,38 @@
     <!-- Founder & Contact -->
     <section id="contact">
       <div class="container split-grid">
-        <div class="founder-box reveal">
+        <div class="founder-card scroll-reveal">
           <span class="eyebrow">Founder &amp; Leadership</span>
-          <div class="founder-title">Founder &amp; CEO — Siravis</div>
+          <div class="founder-role">Founder &amp; CEO — Siravis</div>
           <h2 style="font-size: 2.05rem; margin-bottom: 12px;">Amiru Chanthila</h2>
           <p style="color: #e2e8f0; margin-bottom: 14px;">
-            Leading Siravis with a builder-first drive—turning ideas into sharp web interfaces, visual stories, and digital products through rapid prototyping and continuous polish.
+            Leading Siravis with a builder-first mindset—turning ideas into sharp web interfaces, visual stories, and digital products through fast execution and continuous refinement.
           </p>
           <p style="color: var(--muted); font-size: 0.92rem;">
-            Every build under Siravis Web Studio aims to look unmistakable, run smoothly, and leave a lasting impression.
+            Every build under Siravis Web Studio is crafted to look distinctive, feel responsive, and leave a strong impression.
           </p>
         </div>
 
-        <div class="fx-card reveal" style="--d: 120ms;">
+        <div class="fx-card scroll-reveal" style="--delay: 120ms;">
           <span class="eyebrow">Start Your Build</span>
-          <h3 style="font-size: 1.42rem; margin-bottom: 6px;">Create Something Unforgettable</h3>
-          <p style="margin-bottom: 18px;">Tell us what kind of website or interactive prototype you want to launch.</p>
+          <h3 style="font-size: 1.42rem; margin-bottom: 6px;">Launch a Flagship Build</h3>
+          <p style="margin-bottom: 18px;">Share what you want to build—a flagship site, landing page, or interactive prototype.</p>
 
-          <form id="briefForm">
+          <form id="projectForm">
             <div class="input-group">
-              <label for="clientName">Your Name</label>
-              <input id="clientName" type="text" placeholder="Your name" required />
+              <label for="fullName">Your Name</label>
+              <input id="fullName" type="text" placeholder="Your name" required />
             </div>
 
             <div class="input-group">
-              <label for="clientEmail">Email</label>
-              <input id="clientEmail" type="email" placeholder="you@example.com" required />
+              <label for="emailAddr">Email</label>
+              <input id="emailAddr" type="email" placeholder="you@example.com" required />
             </div>
 
             <div class="input-group">
-              <label for="buildType">Build Type</label>
-              <select id="buildType">
-                <option value="Animated Website">Animated Website</option>
+              <label for="scopeType">Project Scope</label>
+              <select id="scopeType">
+                <option value="Flagship Animated Website">Flagship Animated Website</option>
                 <option value="Interactive Prototype">Interactive Prototype</option>
                 <option value="Storefront / Landing Page">Storefront / Landing Page</option>
                 <option value="AI Web Interface">AI Web Interface</option>
@@ -1361,12 +1557,12 @@
             </div>
 
             <div class="input-group">
-              <label for="notes">Project Details</label>
-              <textarea id="notes" placeholder="Describe the style, features, or goal you have in mind..."></textarea>
+              <label for="briefNotes">Project Notes</label>
+              <textarea id="briefNotes" placeholder="Tell us about your vision, motion style, or target launch..."></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary">Generate Project Brief</button>
-            <div class="status-msg" id="briefStatus" role="status"></div>
+            <div class="status-msg" id="formMsg" role="status"></div>
           </form>
         </div>
       </div>
@@ -1383,59 +1579,111 @@
   </footer>
 
   <script>
-    // Scroll Progress Bar
-    const scrollBar = document.getElementById('scrollProgress');
+    // 1. Opening Flagship Intro Controller
+    const introOverlay = document.getElementById('introOverlay');
+    const introBarFill = document.getElementById('introBarFill');
+    const introPercent = document.getElementById('introPercent');
+    const enterStudioBtn = document.getElementById('enterStudioBtn');
+    const replayIntroBtn = document.getElementById('replayIntroBtn');
+
+    let progressVal = 0;
+    let introTimer = null;
+
+    function dismissIntro() {
+      clearInterval(introTimer);
+      progressVal = 100;
+      introBarFill.style.width = '100%';
+      introPercent.textContent = '100%';
+      setTimeout(() => {
+        introOverlay.classList.add('dismissed');
+        document.body.classList.remove('intro-locked');
+      }, 160);
+    }
+
+    function startIntroSequence() {
+      progressVal = 0;
+      introBarFill.style.width = '0%';
+      introPercent.textContent = '0%';
+      introOverlay.classList.remove('dismissed');
+      document.body.classList.add('intro-locked');
+
+      clearInterval(introTimer);
+      introTimer = setInterval(() => {
+        progressVal += Math.floor(Math.random() * 11) + 7;
+        if (progressVal >= 100) {
+          progressVal = 100;
+          clearInterval(introTimer);
+          setTimeout(dismissIntro, 380);
+        }
+        introBarFill.style.width = `${progressVal}%`;
+        introPercent.textContent = `${progressVal}%`;
+      }, 95);
+    }
+
+    enterStudioBtn.addEventListener('click', dismissIntro);
+    replayIntroBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      startIntroSequence();
+    });
+
+    startIntroSequence();
+
+    // 2. Scroll Progress + Parallax Depth
+    const scrollBeam = document.getElementById('scrollBeam');
+    const parallaxBg = document.getElementById('parallaxBg');
+
     window.addEventListener('scroll', () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-      scrollBar.style.setProperty('--scroll-p', `${pct}%`);
+      const sy = window.scrollY;
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? (sy / docH) * 100 : 0;
+      scrollBeam.style.setProperty('--scroll-p', `${pct}%`);
+      parallaxBg.style.setProperty('--parallax-y', `${-(sy * 0.14)}px`);
     }, { passive: true });
 
-    // Interactive Neural Particle Canvas
-    const canvas = document.getElementById('particleCanvas');
+    // 3. Interactive Particle & Connection Canvas
+    const canvas = document.getElementById('motionCanvas');
     const ctx = canvas.getContext('2d');
-    let particles = [];
-    const pointer = { x: -9999, y: -9999 };
+    let dots = [];
+    const cursor = { x: -9999, y: -9999 };
 
-    function resizeCanvas() {
+    function initCanvas() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const count = Math.min(85, Math.floor((canvas.width * canvas.height) / 18500));
-      particles = Array.from({ length: count }, () => ({
+      const qty = Math.min(82, Math.floor((canvas.width * canvas.height) / 19000));
+      dots = Array.from({ length: qty }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.55,
-        vy: (Math.random() - 0.5) * 0.55,
-        r: Math.random() * 1.9 + 0.8
+        vx: (Math.random() - 0.5) * 0.52,
+        vy: (Math.random() - 0.5) * 0.52,
+        r: Math.random() * 1.8 + 0.8
       }));
     }
 
-    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('resize', initCanvas);
     window.addEventListener('pointermove', (e) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
+      cursor.x = e.clientX;
+      cursor.y = e.clientY;
     }, { passive: true });
 
-    resizeCanvas();
+    initCanvas();
 
-    function drawParticles() {
+    function renderCanvas() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
+      for (let i = 0; i < dots.length; i++) {
+        const p = dots[i];
         p.x += p.vx;
         p.y += p.vy;
 
         if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
         if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
 
-        // Subtle attraction toward cursor
-        const dxM = pointer.x - p.x;
-        const dyM = pointer.y - p.y;
-        const distM = Math.hypot(dxM, dyM);
-        if (distM < 150 && distM > 1) {
-          p.x += (dxM / distM) * 0.45;
-          p.y += (dyM / distM) * 0.45;
+        const dx = cursor.x - p.x;
+        const dy = cursor.y - p.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 150 && dist > 1) {
+          p.x += (dx / dist) * 0.45;
+          p.y += (dy / dist) * 0.45;
         }
 
         ctx.beginPath();
@@ -1443,126 +1691,126 @@
         ctx.fillStyle = 'rgba(34, 211, 238, 0.55)';
         ctx.fill();
 
-        for (let j = i + 1; j < particles.length; j++) {
-          const q = particles[j];
-          const d = Math.hypot(p.x - q.x, p.y - q.y);
-          if (d < 115) {
+        for (let j = i + 1; j < dots.length; j++) {
+          const q = dots[j];
+          const linkDist = Math.hypot(p.x - q.x, p.y - q.y);
+          if (linkDist < 115) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(129, 140, 248, ${(1 - d / 115) * 0.16})`;
+            ctx.strokeStyle = `rgba(168, 85, 247, ${(1 - linkDist / 115) * 0.16})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
         }
       }
 
-      requestAnimationFrame(drawParticles);
+      requestAnimationFrame(renderCanvas);
     }
-    drawParticles();
+    renderCanvas();
 
-    // Kinetic Word Switcher in Hero
-    const wordEl = document.getElementById('wordCycle');
-    const words = ['motion', 'impact', 'craft', 'velocity'];
-    let wIdx = 0;
+    // 4. Hero Kinetic Word Switcher
+    const wordTarget = document.getElementById('kineticWord');
+    const wordList = ['motion', 'impact', 'craft', 'velocity'];
+    let wordIndex = 0;
+
     setInterval(() => {
-      wordEl.style.opacity = '0';
-      wordEl.style.transform = 'translateY(-8px)';
+      wordTarget.style.opacity = '0';
+      wordTarget.style.transform = 'translateY(-8px)';
       setTimeout(() => {
-        wIdx = (wIdx + 1) % words.length;
-        wordEl.textContent = words[wIdx];
-        wordEl.style.opacity = '1';
-        wordEl.style.transform = 'translateY(0)';
+        wordIndex = (wordIndex + 1) % wordList.length;
+        wordTarget.textContent = wordList[wordIndex];
+        wordTarget.style.opacity = '1';
+        wordTarget.style.transform = 'translateY(0)';
       }, 220);
     }, 2400);
 
-    // Interactive Studio Stage Tabs
-    const modeBtns = document.querySelectorAll('.mode-btn');
-    const scenes = document.querySelectorAll('.visual-scene');
-    modeBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        modeBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const target = `scene-${btn.dataset.scene}`;
-        scenes.forEach(sc => sc.classList.toggle('active', sc.id === target));
+    // 5. Stage Mode Tabs & 3D Tilt
+    const stageTabs = document.querySelectorAll('.stage-tab');
+    const scenes = document.querySelectorAll('.scene');
+    stageTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        stageTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const activeId = `mode-${tab.dataset.mode}`;
+        scenes.forEach(s => s.classList.toggle('active', s.id === activeId));
       });
     });
 
-    // 3D Tilt on Hero Stage
-    const heroStage = document.getElementById('heroStage');
-    if (heroStage && window.matchMedia('(pointer: fine)').matches) {
-      heroStage.addEventListener('mousemove', (e) => {
-        const rect = heroStage.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        heroStage.style.transform = `perspective(1000px) rotateY(${nx * 10}deg) rotateX(${-ny * 10}deg)`;
+    const stageFrame = document.getElementById('stageFrame');
+    if (stageFrame && window.matchMedia('(pointer: fine)').matches) {
+      stageFrame.addEventListener('mousemove', (e) => {
+        const rect = stageFrame.getBoundingClientRect();
+        const rx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ry = (e.clientY - rect.top) / rect.height - 0.5;
+        stageFrame.style.transform = `perspective(1000px) rotateY(${rx * 10}deg) rotateX(${-ry * 10}deg)`;
       });
-      heroStage.addEventListener('mouseleave', () => {
-        heroStage.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
-        heroStage.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
+      stageFrame.addEventListener('mouseleave', () => {
+        stageFrame.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+        stageFrame.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
       });
-      heroStage.addEventListener('mouseenter', () => {
-        heroStage.style.transition = 'transform 0.08s ease-out';
+      stageFrame.addEventListener('mouseenter', () => {
+        stageFrame.style.transition = 'transform 0.08s ease-out';
       });
     }
 
-    // Card Cursor Spotlight Tracking
+    // 6. Spotlight Glow on Cards
     document.querySelectorAll('.fx-card').forEach(card => {
       card.addEventListener('mousemove', (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--rx', `${e.clientX - r.left}px`);
-        card.style.setProperty('--ry', `${e.clientY - r.top}px`);
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--rx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--ry', `${e.clientY - rect.top}px`);
       });
     });
 
-    // Mobile Nav Toggle
+    // 7. Mobile Nav
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
     menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
     });
 
-    // Scroll Reveal Observer
-    const reveals = document.querySelectorAll('.reveal');
-    const io = new IntersectionObserver((entries) => {
+    // 8. Scroll Reveal Observer
+    const revealEls = document.querySelectorAll('.scroll-reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('show');
-          io.unobserve(entry.target);
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -25px 0px' });
+    }, { threshold: 0.1, rootMargin: '0px 0px -24px 0px' });
 
-    reveals.forEach(el => io.observe(el));
+    revealEls.forEach(el => revealObserver.observe(el));
 
-    // Work Category Filter
-    const chips = document.querySelectorAll('.chip-btn');
-    const workItems = document.querySelectorAll('.work-item');
-    chips.forEach(chip => {
+    // 9. Category Filter
+    const filterChips = document.querySelectorAll('.chip-btn');
+    const workCards = document.querySelectorAll('.work-card');
+    filterChips.forEach(chip => {
       chip.addEventListener('click', () => {
-        chips.forEach(c => c.classList.remove('active'));
+        filterChips.forEach(c => c.classList.remove('active'));
         chip.classList.add('active');
-        const f = chip.dataset.filter;
-        workItems.forEach(item => {
-          const match = f === 'all' || item.dataset.cat === f;
-          item.style.display = match ? '' : 'none';
-          if (match) {
-            requestAnimationFrame(() => item.classList.add('show'));
+        const filter = chip.dataset.filter;
+        workCards.forEach(card => {
+          const show = filter === 'all' || card.dataset.cat === filter;
+          card.style.display = show ? '' : 'none';
+          if (show) {
+            requestAnimationFrame(() => card.classList.add('in-view'));
           }
         });
       });
     });
 
-    // Brief Form
-    const briefForm = document.getElementById('briefForm');
-    const briefStatus = document.getElementById('briefStatus');
-    briefForm.addEventListener('submit', (e) => {
+    // 10. Project Brief Form
+    const projectForm = document.getElementById('projectForm');
+    const formMsg = document.getElementById('formMsg');
+    projectForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('clientName').value.trim();
-      const type = document.getElementById('buildType').value;
-      briefStatus.textContent = `Awesome, ${name}! Your "${type}" brief is ready—connect your form endpoint or email link whenever you want to receive inquiries directly.`;
-      briefForm.reset();
+      const name = document.getElementById('fullName').value.trim();
+      const scope = document.getElementById('scopeType').value;
+      formMsg.textContent = `Ready, ${name}! Your "${scope}" brief is prepared—connect your form endpoint or email link whenever you're ready to receive live inquiries.`;
+      projectForm.reset();
     });
   </script>
 </body>
