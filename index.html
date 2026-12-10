@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siravis Web Studio — Cinematic Web & Interactive Craft</title>
-  <meta name="description" content="Siravis Web Studio crafts cinematic websites, motion-driven interfaces, and interactive digital experiences." />
+  <title>Siravis Web Studio — Custom Websites, UI Craft & Digital Experiences</title>
+  <meta name="description" content="Siravis Web Studio builds high-impact custom websites, responsive interfaces, and interactive web experiences." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #03050a;
-      --panel: rgba(11, 16, 30, 0.78);
-      --panel-strong: rgba(16, 23, 42, 0.92);
-      --line: rgba(226, 232, 240, 0.12);
-      --line-glow: rgba(56, 189, 248, 0.45);
-      --ink: #f8fafc;
-      --ink-soft: #94a3b8;
+      --bg: #04060c;
+      --surface: rgba(11, 17, 32, 0.82);
+      --surface-elev: rgba(17, 25, 46, 0.94);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-active: rgba(56, 189, 248, 0.52);
+      --text: #f8fafc;
+      --muted: #94a3b8;
       --gold: #f59e0b;
       --cyan: #38bdf8;
-      --violet: #818cf8;
-      --crimson: #f43f5e;
-      --scroll-ratio: 0;
+      --indigo: #818cf8;
+      --emerald: #10b981;
+      --rose: #fb7185;
+      --scroll-p: 0;
       --scroll-pct: 0%;
     }
 
@@ -31,32 +32,27 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
-      color: var(--ink);
+      color: var(--text);
       line-height: 1.65;
       overflow-x: hidden;
     }
 
-    body.cinema-locked {
+    body.intro-active {
       overflow: hidden;
     }
 
-    h1, h2, h3, .display-font {
+    h1, h2, h3, .font-display {
       font-family: 'Space Grotesk', 'Inter', sans-serif;
       letter-spacing: -0.03em;
     }
 
-    .editorial-italic {
+    .font-serif-italic {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
       font-weight: 700;
-      letter-spacing: 0.01em;
     }
 
     a {
@@ -64,69 +60,58 @@
       text-decoration: none;
     }
 
-    /* =======================================================
-       1. SLOW CINEMATIC OPENING SEQUENCE
-    ======================================================= */
-    .cinema-intro {
+    /* =====================================================
+       1. SLOW CINEMATIC OPENING INTRO
+    ===================================================== */
+    .intro-screen {
       position: fixed;
       inset: 0;
       z-index: 1000;
-      background: #020307;
+      background: #020308;
       display: grid;
       place-items: center;
       padding: 28px;
       overflow: hidden;
-      transition: transform 1.35s cubic-bezier(0.76, 0, 0.24, 1), opacity 1.1s ease;
+      transition: transform 1.4s cubic-bezier(0.76, 0, 0.24, 1), opacity 1.1s ease;
     }
 
-    .cinema-intro.exit {
+    .intro-screen.hide {
       transform: translateY(-100%);
       opacity: 0;
       pointer-events: none;
     }
 
-    /* Letterbox cinema bars inside intro */
-    .cinema-bar {
-      position: absolute;
+    .letterbox-top,
+    .letterbox-bottom {
+      position: fixed;
       left: 0;
       right: 0;
-      height: 11vh;
+      height: 10vh;
       background: #000000;
       z-index: 4;
       pointer-events: none;
     }
 
-    .cinema-bar.top { top: 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .cinema-bar.bottom { bottom: 0; border-top: 1px solid rgba(255,255,255,0.06); }
+    .letterbox-top { top: 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .letterbox-bottom { bottom: 0; border-top: 1px solid rgba(255,255,255,0.06); }
 
-    .intro-projector-glow {
+    .intro-glow {
       position: absolute;
-      width: 780px;
-      height: 780px;
+      width: 760px;
+      height: 760px;
       border-radius: 50%;
-      background:
-        radial-gradient(circle, rgba(56, 189, 248, 0.2) 0%, rgba(129, 140, 248, 0.11) 40%, transparent 72%);
-      filter: blur(40px);
-      animation: projectorBreath 6s ease-in-out infinite alternate;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.18), rgba(245, 158, 11, 0.08) 45%, transparent 72%);
+      filter: blur(48px);
+      animation: introPulse 6.5s ease-in-out infinite alternate;
       pointer-events: none;
     }
 
-    @keyframes projectorBreath {
-      0% { transform: scale(0.9); opacity: 0.55; }
+    @keyframes introPulse {
+      0% { transform: scale(0.9); opacity: 0.5; }
       100% { transform: scale(1.12); opacity: 0.95; }
     }
 
-    .intro-film-grain {
-      position: absolute;
-      inset: 0;
-      opacity: 0.045;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.6px, transparent 0.6px);
-      background-size: 4px 4px;
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .intro-stage {
+    .intro-content {
       position: relative;
       z-index: 5;
       max-width: 760px;
@@ -134,101 +119,60 @@
       text-align: center;
     }
 
-    .reel-ring {
-      position: relative;
-      width: 104px;
-      height: 104px;
-      margin: 0 auto 28px;
-      display: grid;
-      place-items: center;
-    }
-
-    .reel-ring::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 30px;
-      background: conic-gradient(from 0deg, var(--gold), var(--cyan), var(--violet), var(--crimson), var(--gold));
-      animation: reelTurn 7s linear infinite;
-    }
-
-    .reel-ring::after {
-      content: "";
-      position: absolute;
-      inset: 2.5px;
-      border-radius: 27.5px;
-      background: #050811;
-    }
-
-    .reel-monogram {
-      position: relative;
-      z-index: 2;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2.35rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, #ffffff, #fde68a, var(--cyan));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    @keyframes reelTurn {
-      to { transform: rotate(360deg); }
-    }
-
-    .intro-scene-tag {
+    .intro-eyebrow {
       font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.28em;
       text-transform: uppercase;
       color: #fcd34d;
-      margin-bottom: 14px;
-      opacity: 0;
-      animation: slowReveal 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
-    }
-
-    .intro-main-title {
-      font-size: clamp(2.4rem, 6.2vw, 4.5rem);
-      line-height: 1.03;
       margin-bottom: 16px;
       opacity: 0;
-      animation: slowReveal 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.95s forwards;
+      animation: cinemaFadeUp 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
     }
 
-    .intro-tagline {
-      color: var(--ink-soft);
-      font-size: clamp(0.98rem, 1.6vw, 1.15rem);
-      max-width: 540px;
-      margin: 0 auto 34px;
+    .intro-title {
+      font-size: clamp(2.5rem, 6.5vw, 4.7rem);
+      line-height: 1.02;
+      margin-bottom: 18px;
       opacity: 0;
-      animation: slowReveal 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1.55s forwards;
+      animation: cinemaFadeUp 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1s forwards;
     }
 
-    @keyframes slowReveal {
+    .intro-desc {
+      color: var(--muted);
+      font-size: clamp(1rem, 1.6vw, 1.15rem);
+      max-width: 540px;
+      margin: 0 auto 36px;
+      opacity: 0;
+      animation: cinemaFadeUp 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1.6s forwards;
+    }
+
+    @keyframes cinemaFadeUp {
       0% {
         opacity: 0;
-        transform: translateY(22px) scale(0.98);
+        transform: translateY(24px);
         filter: blur(8px);
       }
       100% {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
         filter: blur(0);
       }
     }
 
-    .intro-timeline-box {
+    .intro-meter {
       max-width: 380px;
       margin: 0 auto 28px;
       opacity: 0;
-      animation: slowReveal 1.2s ease 1.9s forwards;
+      animation: cinemaFadeUp 1.2s ease 2s forwards;
     }
 
-    .intro-timeline-head {
+    .intro-meter-top {
       display: flex;
       justify-content: space-between;
       font-size: 0.74rem;
       letter-spacing: 0.1em;
-      color: var(--ink-soft);
+      color: var(--muted);
       margin-bottom: 8px;
       font-weight: 600;
     }
@@ -243,30 +187,30 @@
     .intro-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--gold), var(--cyan), var(--violet));
+      background: linear-gradient(90deg, var(--gold), var(--cyan), var(--indigo));
       transition: width 0.12s linear;
     }
 
-    .intro-cta-row {
+    .intro-btn-wrap {
       opacity: 0;
-      animation: slowReveal 1.2s ease 2.2s forwards;
+      animation: cinemaFadeUp 1.2s ease 2.3s forwards;
     }
 
-    /* =======================================================
-       2. CINEMATIC AMBIENT LAYERS & SCROLL ENGINE
-    ======================================================= */
-    .top-progress {
+    /* =====================================================
+       2. CONTINUOUS AMBIENT MOTION & SCROLL LAYERS
+    ===================================================== */
+    .scroll-line {
       position: fixed;
       top: 0;
       left: 0;
       width: var(--scroll-pct);
       height: 3px;
-      z-index: 140;
-      background: linear-gradient(90deg, var(--gold), var(--cyan), var(--violet));
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.7);
+      z-index: 150;
+      background: linear-gradient(90deg, var(--gold), var(--cyan), var(--indigo));
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.7);
     }
 
-    #starfieldCanvas {
+    #ambientCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -275,7 +219,7 @@
       pointer-events: none;
     }
 
-    .cinema-backdrop {
+    .parallax-lights {
       position: fixed;
       inset: 0;
       z-index: 0;
@@ -283,69 +227,69 @@
       overflow: hidden;
     }
 
-    .light-beam {
+    .spot-light {
       position: absolute;
       border-radius: 50%;
-      filter: blur(120px);
-      opacity: 0.32;
+      filter: blur(125px);
+      opacity: 0.3;
       mix-blend-mode: screen;
       will-change: transform;
     }
 
-    .beam-1 {
-      width: 580px;
-      height: 580px;
-      top: -140px;
-      left: -120px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.62), transparent 72%);
-      transform: translate3d(0, calc(var(--scroll-ratio) * -140px), 0);
+    .light-one {
+      width: 600px;
+      height: 600px;
+      top: -150px;
+      left: -140px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.6), transparent 72%);
+      transform: translate3d(calc(var(--scroll-p) * 80px), calc(var(--scroll-p) * -160px), 0);
     }
 
-    .beam-2 {
+    .light-two {
       width: 620px;
       height: 620px;
-      top: 16%;
+      top: 25%;
       right: -180px;
-      background: radial-gradient(circle, rgba(129, 140, 248, 0.52), transparent 72%);
-      transform: translate3d(calc(var(--scroll-ratio) * -60px), calc(var(--scroll-ratio) * -210px), 0);
+      background: radial-gradient(circle, rgba(129, 140, 248, 0.5), transparent 72%);
+      transform: translate3d(calc(var(--scroll-p) * -95px), calc(var(--scroll-p) * -190px), 0);
     }
 
-    .beam-3 {
-      width: 500px;
-      height: 500px;
+    .light-three {
+      width: 520px;
+      height: 520px;
       bottom: -140px;
-      left: 24%;
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.28), transparent 72%);
-      transform: translate3d(calc(var(--scroll-ratio) * 70px), calc(var(--scroll-ratio) * -90px), 0);
+      left: 20%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.25), transparent 72%);
+      transform: translate3d(calc(var(--scroll-p) * 60px), calc(var(--scroll-p) * -80px), 0);
     }
 
-    .wrap {
+    .container {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 1220px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* =======================================================
-       3. NAVIGATION & BUTTONS
-    ======================================================= */
+    /* =====================================================
+       3. HEADER & BUTTONS
+    ===================================================== */
     header {
       position: sticky;
       top: 0;
       z-index: 80;
-      backdrop-filter: blur(20px);
-      background: rgba(3, 5, 10, 0.72);
-      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+      background: rgba(4, 6, 12, 0.74);
+      border-bottom: 1px solid var(--border);
     }
 
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 78px;
-      gap: 18px;
+      height: 76px;
+      gap: 16px;
     }
 
     .brand {
@@ -356,39 +300,38 @@
       font-size: 1.12rem;
     }
 
-    .brand-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold), var(--cyan), var(--violet));
+    .brand-sq {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold), var(--cyan), var(--indigo));
       display: grid;
       place-items: center;
       color: #04060c;
       font-weight: 800;
-      font-size: 1.05rem;
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+      font-size: 1rem;
     }
 
-    .brand-sub {
+    .brand-tag {
       display: block;
       font-size: 0.68rem;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--ink-soft);
+      color: var(--muted);
       line-height: 1.2;
     }
 
-    .nav-links {
+    .nav-menu {
       display: flex;
       align-items: center;
       gap: 24px;
       font-size: 0.91rem;
-      color: var(--ink-soft);
+      color: var(--muted);
     }
 
-    .nav-links a:not(.btn),
-    .replay-trigger {
+    .nav-menu a:not(.btn),
+    .replay-link {
       position: relative;
       background: none;
       border: none;
@@ -396,11 +339,11 @@
       font: inherit;
       cursor: pointer;
       padding: 4px 0;
-      transition: color 0.22s ease;
+      transition: color 0.2s ease;
     }
 
-    .nav-links a:not(.btn)::after,
-    .replay-trigger::after {
+    .nav-menu a:not(.btn)::after,
+    .replay-link::after {
       content: "";
       position: absolute;
       left: 0;
@@ -408,16 +351,16 @@
       width: 0;
       height: 2px;
       background: linear-gradient(90deg, var(--gold), var(--cyan));
-      transition: width 0.28s ease;
+      transition: width 0.25s ease;
     }
 
-    .nav-links a:not(.btn):hover,
-    .replay-trigger:hover {
-      color: var(--ink);
+    .nav-menu a:not(.btn):hover,
+    .replay-link:hover {
+      color: var(--text);
     }
 
-    .nav-links a:not(.btn):hover::after,
-    .replay-trigger:hover::after {
+    .nav-menu a:not(.btn):hover::after,
+    .replay-link:hover::after {
       width: 100%;
     }
 
@@ -432,385 +375,232 @@
       font-size: 0.92rem;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.25s ease, background 0.25s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.25s ease, background 0.25s ease;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      background: linear-gradient(135deg, var(--cyan), var(--indigo));
       color: #ffffff;
-      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.28);
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.25);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 16px 38px rgba(56, 189, 248, 0.42);
+      box-shadow: 0 16px 36px rgba(56, 189, 248, 0.4);
     }
 
-    .btn-cinema {
-      background: linear-gradient(135deg, #fbbf24, #f59e0b, var(--cyan));
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24, var(--gold), var(--cyan));
       color: #050811;
       font-weight: 700;
-      box-shadow: 0 12px 34px rgba(245, 158, 11, 0.32);
+      box-shadow: 0 12px 32px rgba(245, 158, 11, 0.28);
     }
 
-    .btn-cinema:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 18px 42px rgba(245, 158, 11, 0.46);
-    }
-
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.03);
-      border-color: var(--line);
-      color: var(--ink);
-      backdrop-filter: blur(10px);
-    }
-
-    .btn-ghost:hover {
+    .btn-gold:hover {
       transform: translateY(-2px);
-      border-color: var(--line-glow);
+      box-shadow: 0 16px 40px rgba(245, 158, 11, 0.42);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-active);
       background: rgba(56, 189, 248, 0.08);
     }
 
-    .menu-btn {
+    .burger {
       display: none;
       background: transparent;
-      border: 1px solid var(--line);
-      color: var(--ink);
+      border: 1px solid var(--border);
+      color: var(--text);
       border-radius: 9px;
       padding: 8px 11px;
       font-size: 1.05rem;
       cursor: pointer;
     }
 
-    /* =======================================================
-       4. HERO & CINEMATIC SHOWCASE REEL
-    ======================================================= */
+    /* =====================================================
+       4. EDITORIAL HERO & LIVE BUILD BLUEPRINT STRIP
+    ===================================================== */
     .hero {
-      padding: 90px 0 70px;
+      padding: 84px 0 58px;
     }
 
-    .hero-layout {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 42px;
-      align-items: center;
-    }
-
-    .kicker-pill {
+    .hero-top-tag {
       display: inline-flex;
       align-items: center;
       gap: 9px;
-      padding: 7px 15px;
+      padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fde68a;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
       font-size: 0.8rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .hero h1 {
-      font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+      font-size: clamp(2.6rem, 5.8vw, 4.65rem);
       line-height: 1.03;
+      max-width: 980px;
       margin-bottom: 22px;
     }
 
-    .hero-shift-word {
+    .hero-dynamic-word {
       display: inline-block;
-      min-width: 230px;
-      background: linear-gradient(90deg, #fde68a, var(--cyan), var(--violet));
+      background: linear-gradient(90deg, #fde68a, var(--cyan), var(--indigo));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
-    .hero p {
-      color: var(--ink-soft);
-      font-size: 1.08rem;
-      max-width: 600px;
+    .hero-sub {
+      color: var(--muted);
+      font-size: clamp(1.02rem, 1.5vw, 1.16rem);
+      max-width: 680px;
       margin-bottom: 32px;
     }
 
-    .hero-cta-group {
+    .hero-cta {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 40px;
+      margin-bottom: 46px;
     }
 
-    .hero-pillars {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .pillar-box {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
-      backdrop-filter: blur(14px);
-      transition: transform 0.28s ease, border-color 0.28s ease;
-    }
-
-    .pillar-box:hover {
-      transform: translateY(-4px);
-      border-color: var(--line-glow);
-    }
-
-    .pillar-box .num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.24rem;
-      font-weight: 700;
-    }
-
-    .pillar-box .cap {
-      font-size: 0.79rem;
-      color: var(--ink-soft);
-    }
-
-    /* Cinema Reel Frame */
-    .reel-frame {
-      border-radius: 24px;
-      padding: 1.5px;
-      background: linear-gradient(145deg, rgba(245, 158, 11, 0.7), rgba(56, 189, 248, 0.65), rgba(129, 140, 248, 0.55));
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9), 0 0 60px rgba(56, 189, 248, 0.14);
-      transform-style: preserve-3d;
-    }
-
-    .reel-inner {
-      background: #060913;
-      border-radius: 22.5px;
-      padding: 20px;
-    }
-
-    .reel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .reel-tabs {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .reel-tab {
-      padding: 5px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--ink-soft);
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .reel-tab.active {
-      background: rgba(245, 158, 11, 0.16);
-      border-color: rgba(245, 158, 11, 0.6);
-      color: #fde68a;
-    }
-
-    .reel-viewport {
+    /* Interactive Build Stage Banner (No right-side circle box) */
+    .build-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      backdrop-filter: blur(16px);
       position: relative;
-      height: 256px;
-      border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: #03050b;
-      display: grid;
-      place-items: center;
-      margin-bottom: 16px;
     }
 
-    /* Film letterbox inside preview */
-    .reel-viewport::before,
-    .reel-viewport::after {
+    .build-banner::before {
       content: "";
       position: absolute;
-      left: 0;
-      right: 0;
-      height: 20px;
-      background: rgba(0, 0, 0, 0.85);
-      z-index: 4;
-      pointer-events: none;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--gold), transparent);
+      animation: sweepBar 4.5s linear infinite;
     }
 
-    .reel-viewport::before { top: 0; }
-    .reel-viewport::after { bottom: 0; }
-
-    .reel-scene {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      opacity: 0;
-      transform: scale(0.94);
-      pointer-events: none;
-      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    @keyframes sweepBar {
+      0% { left: -60%; }
+      100% { left: 120%; }
     }
 
-    .reel-scene.active {
-      opacity: 1;
-      transform: scale(1);
-      pointer-events: auto;
-    }
-
-    .aperture-ring {
-      position: absolute;
-      border-radius: 50%;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-
-    .ap-1 {
-      width: 156px;
-      height: 156px;
-      border-top-color: var(--gold);
-      border-right-color: var(--cyan);
-      animation: apertureTurn 9s linear infinite;
-    }
-
-    .ap-2 {
-      width: 212px;
-      height: 212px;
-      border-style: dashed;
-      border-color: rgba(56, 189, 248, 0.38);
-      animation: apertureTurn 18s linear infinite reverse;
-    }
-
-    @keyframes apertureTurn {
-      to { transform: rotate(360deg); }
-    }
-
-    .scene-card {
-      position: relative;
-      z-index: 3;
-      text-align: center;
-      padding: 14px 22px;
-      border-radius: 14px;
-      background: rgba(7, 11, 22, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65);
-    }
-
-    .scene-card strong {
-      display: block;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1rem;
-    }
-
-    .scene-card small {
-      color: #fde68a;
-      font-size: 0.75rem;
-    }
-
-    .spectrum {
+    .banner-head {
       display: flex;
-      align-items: flex-end;
-      gap: 9px;
-      height: 118px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
     }
 
-    .spectrum span {
-      width: 11px;
-      height: 28%;
+    .stage-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stage-chip {
+      padding: 7px 14px;
       border-radius: 999px;
-      background: linear-gradient(to top, var(--gold), var(--cyan), var(--violet));
-      animation: spectrumPulse 1.4s ease-in-out infinite alternate;
-    }
-
-    .spectrum span:nth-child(2) { animation-delay: 0.15s; }
-    .spectrum span:nth-child(3) { animation-delay: 0.3s; }
-    .spectrum span:nth-child(4) { animation-delay: 0.45s; }
-    .spectrum span:nth-child(5) { animation-delay: 0.6s; }
-    .spectrum span:nth-child(6) { animation-delay: 0.75s; }
-    .spectrum span:nth-child(7) { animation-delay: 0.9s; }
-    .spectrum span:nth-child(8) { animation-delay: 1.05s; }
-
-    @keyframes spectrumPulse {
-      0% { height: 22%; }
-      100% { height: 100%; }
-    }
-
-    .horizon-tracks {
-      width: 100%;
-      height: 100%;
-      background: repeating-linear-gradient(
-        90deg,
-        transparent 0px,
-        transparent 44px,
-        rgba(245, 158, 11, 0.14) 45px,
-        transparent 46px
-      );
-      animation: horizonDrift 3.2s linear infinite;
-      display: grid;
-      place-items: center;
-    }
-
-    @keyframes horizonDrift {
-      from { background-position: 0 0; }
-      to { background-position: 92px 0; }
-    }
-
-    .reel-meta {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .reel-meta-item {
+      border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 11px 14px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
     }
 
-    .reel-meta-item .k {
-      font-size: 0.72rem;
-      color: var(--ink-soft);
+    .stage-chip.active,
+    .stage-chip:hover {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--border-active);
+      color: #ffffff;
     }
 
-    .reel-meta-item .v {
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .blueprint-step {
+      background: rgba(4, 7, 15, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blueprint-step.highlighted {
+      border-color: rgba(251, 191, 36, 0.65);
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.12);
+      transform: translateY(-3px);
+    }
+
+    .blueprint-step .step-idx {
       font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.75rem;
       font-weight: 700;
-      font-size: 0.94rem;
+      color: #fcd34d;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 6px;
     }
 
-    /* =======================================================
-       5. CINEMATIC HORIZONTAL BAND & SCROLL PARALLAX ACTS
-    ======================================================= */
-    .film-strip-band {
+    .blueprint-step h3 {
+      font-size: 1rem;
+      margin-bottom: 5px;
+    }
+
+    .blueprint-step p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* =====================================================
+       5. CONTINUOUS TICKER & SCROLL-CHOREOGRAPHED SECTIONS
+    ===================================================== */
+    .ticker-bar {
       position: relative;
       z-index: 2;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background: rgba(7, 11, 21, 0.78);
-      backdrop-filter: blur(14px);
-      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 11, 22, 0.78);
+      backdrop-filter: blur(12px);
+      padding: 14px 0;
       overflow: hidden;
     }
 
-    .film-strip-track {
+    .ticker-track {
       display: flex;
-      gap: 38px;
+      gap: 36px;
       width: max-content;
-      animation: filmScroll 34s linear infinite;
+      animation: tickerMove 28s linear infinite;
     }
 
-    .film-strip-band:hover .film-strip-track {
+    .ticker-bar:hover .ticker-track {
       animation-play-state: paused;
     }
 
-    .film-cue {
+    .ticker-item {
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -820,46 +610,45 @@
       white-space: nowrap;
     }
 
-    .film-cue .gem {
+    .ticker-item .mark {
       color: var(--gold);
     }
 
-    @keyframes filmScroll {
+    @keyframes tickerMove {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
     section {
-      padding: 96px 0;
+      padding: 92px 0;
     }
 
-    /* Cinematic Scroll Choreography: drift + scale + depth */
-    .act-reveal {
+    .motion-reveal {
       opacity: 0;
-      transform: translate3d(0, 46px, 0) scale(0.975);
-      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-      transition-delay: var(--d, 0ms);
+      transform: translate3d(0, 40px, 0) scale(0.98);
+      transition: opacity 0.88s cubic-bezier(0.22, 1, 0.36, 1), transform 0.88s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--delay, 0ms);
       will-change: transform, opacity;
     }
 
-    .act-reveal.from-left {
-      transform: translate3d(-42px, 24px, 0) scale(0.98);
+    .motion-reveal.slide-x-left {
+      transform: translate3d(-44px, 16px, 0);
     }
 
-    .act-reveal.from-right {
-      transform: translate3d(42px, 24px, 0) scale(0.98);
+    .motion-reveal.slide-x-right {
+      transform: translate3d(44px, 16px, 0);
     }
 
-    .act-reveal.visible {
+    .motion-reveal.shown {
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
     }
 
-    .act-head {
-      margin-bottom: 44px;
+    .sec-head {
+      margin-bottom: 42px;
     }
 
-    .act-label {
+    .sec-kicker {
       display: inline-block;
       font-size: 0.76rem;
       font-weight: 700;
@@ -869,129 +658,123 @@
       margin-bottom: 10px;
     }
 
-    .act-head h2 {
-      font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+    .sec-head h2 {
+      font-size: clamp(1.85rem, 3.7vw, 2.8rem);
       line-height: 1.08;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .act-head p {
-      color: var(--ink-soft);
-      max-width: 650px;
-      font-size: 1.02rem;
+    .sec-head p {
+      color: var(--muted);
+      max-width: 640px;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
+      gap: 22px;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      gap: 22px;
     }
 
-    .cinema-card {
-      --lx: 50%;
-      --ly: 50%;
+    .studio-card {
+      --gx: 50%;
+      --gy: 50%;
       position: relative;
-      background: var(--panel);
-      border: 1px solid var(--line);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 20px;
       padding: 28px;
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(14px);
       overflow: hidden;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
     }
 
-    .cinema-card::before {
+    .studio-card::before {
       content: "";
       position: absolute;
       inset: 0;
       background: radial-gradient(
-        360px circle at var(--lx) var(--ly),
+        340px circle at var(--gx) var(--gy),
         rgba(56, 189, 248, 0.16),
         rgba(245, 158, 11, 0.08) 45%,
         transparent 75%
       );
       opacity: 0;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.28s ease;
       pointer-events: none;
     }
 
-    .cinema-card:hover {
-      transform: translateY(-8px);
-      border-color: var(--line-glow);
-      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.78);
+    .studio-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--border-active);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.75);
     }
 
-    .cinema-card:hover::before {
+    .studio-card:hover::before {
       opacity: 1;
     }
 
-    .icon-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+    .card-glyph {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
       display: grid;
       place-items: center;
-      font-size: 1.25rem;
-      margin-bottom: 18px;
+      font-size: 1.2rem;
+      margin-bottom: 16px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.3s ease;
     }
 
-    .cinema-card:hover .icon-badge {
+    .studio-card:hover .card-glyph {
       transform: scale(1.08) rotate(-4deg);
     }
 
-    .cinema-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 9px;
+    .studio-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
     }
 
-    .cinema-card p {
-      color: var(--ink-soft);
-      font-size: 0.94rem;
+    .studio-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
     }
 
-    .filter-bar {
+    /* Our Projects Filter */
+    .filter-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
-    .filter-pill {
+    .filter-tab {
       padding: 8px 17px;
       border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--panel-strong);
-      color: var(--ink-soft);
+      border: 1px solid var(--border);
+      background: var(--surface-elev);
+      color: var(--muted);
       font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.24s ease;
+      transition: all 0.22s ease;
     }
 
-    .filter-pill.active,
-    .filter-pill:hover {
+    .filter-tab.active,
+    .filter-tab:hover {
       background: linear-gradient(135deg, var(--gold), var(--cyan));
       color: #04060c;
       border-color: transparent;
       transform: translateY(-2px);
     }
 
-    .work-top {
+    .proj-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -999,63 +782,98 @@
       margin-bottom: 12px;
     }
 
-    .work-badge {
+    .proj-type {
       font-size: 0.74rem;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
       background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.32);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       color: #bae6fd;
     }
 
-    .tag-group {
+    .proj-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
-    .tag-item {
+    .proj-tag {
       font-size: 0.75rem;
       color: #cbd5e1;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 7px;
     }
 
-    .act-marker {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #fcd34d;
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .founder-layout {
+    /* Contact & Social Section */
+    .contact-split {
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
+      grid-template-columns: 1fr 1.15fr;
       gap: 26px;
       align-items: start;
     }
 
-    .director-panel {
-      position: relative;
+    .contact-info-box {
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.11), rgba(56, 189, 248, 0.1), rgba(11, 17, 32, 0.92));
+      border: 1px solid rgba(245, 158, 11, 0.34);
       border-radius: 22px;
-      padding: 32px;
-      background: linear-gradient(155deg, rgba(245, 158, 11, 0.12), rgba(56, 189, 248, 0.11), rgba(11, 16, 30, 0.92));
-      border: 1px solid rgba(245, 158, 11, 0.36);
+      padding: 30px;
       backdrop-filter: blur(16px);
     }
 
-    .director-role {
-      color: #fcd34d;
-      font-size: 0.88rem;
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin: 22px 0 26px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 13px;
+      background: rgba(4, 7, 15, 0.65);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .contact-row span.lbl {
+      color: var(--muted);
+      font-size: 0.78rem;
+      display: block;
+    }
+
+    .contact-row strong {
       font-weight: 600;
-      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-pill {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .social-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-active);
+      background: rgba(56, 189, 248, 0.12);
     }
 
     form {
@@ -1063,7 +881,7 @@
       gap: 14px;
     }
 
-    .form-field {
+    .field-wrap {
       display: grid;
       gap: 6px;
     }
@@ -1076,11 +894,11 @@
 
     input, select, textarea {
       width: 100%;
-      background: rgba(3, 6, 14, 0.84);
-      border: 1px solid var(--line);
+      background: rgba(3, 6, 14, 0.85);
+      border: 1px solid var(--border);
       border-radius: 11px;
       padding: 11px 14px;
-      color: var(--ink);
+      color: var(--text);
       font-family: inherit;
       font-size: 0.92rem;
       outline: none;
@@ -1093,27 +911,27 @@
     }
 
     textarea {
-      min-height: 102px;
+      min-height: 104px;
       resize: vertical;
     }
 
-    .brief-note {
+    .form-feedback {
       font-size: 0.88rem;
-      color: #34d399;
+      color: var(--emerald);
       min-height: 20px;
     }
 
     footer {
       position: relative;
       z-index: 2;
-      border-top: 1px solid var(--line);
-      padding: 34px 0;
-      color: var(--ink-soft);
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      color: var(--muted);
       font-size: 0.88rem;
-      background: rgba(3, 5, 10, 0.82);
+      background: rgba(3, 5, 10, 0.84);
     }
 
-    .footer-row {
+    .footer-inner {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1122,41 +940,38 @@
     }
 
     @media (max-width: 1024px) {
-      .grid-4 {
+      .blueprint-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 920px) {
-      .hero-layout, .grid-3, .founder-layout {
-        grid-template-columns: 1fr;
-      }
-      .grid-2 {
+    @media (max-width: 900px) {
+      .grid-3, .grid-2, .contact-split {
         grid-template-columns: 1fr;
       }
     }
 
     @media (max-width: 720px) {
-      .nav-links {
+      .nav-menu {
         display: none;
         position: absolute;
-        top: 78px;
+        top: 76px;
         left: 0;
         right: 0;
         flex-direction: column;
         align-items: flex-start;
         gap: 14px;
         padding: 18px 24px;
-        background: rgba(3, 5, 10, 0.97);
-        border-bottom: 1px solid var(--line);
+        background: rgba(4, 6, 12, 0.97);
+        border-bottom: 1px solid var(--border);
       }
-      .nav-links.open {
+      .nav-menu.open {
         display: flex;
       }
-      .menu-btn {
+      .burger {
         display: inline-block;
       }
-      .hero-pillars {
+      .blueprint-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -1167,40 +982,35 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
-      .act-reveal {
+      .motion-reveal {
         opacity: 1;
         transform: none;
       }
-      .cinema-intro {
+      .intro-screen {
         display: none;
       }
     }
   </style>
 </head>
-<body class="cinema-locked">
+<body class="intro-active">
   <!-- Slow Cinematic Intro -->
-  <div class="cinema-intro" id="cinemaIntro" role="dialog" aria-modal="true" aria-label="Siravis Web Studio Opening">
-    <div class="cinema-bar top"></div>
-    <div class="cinema-bar bottom"></div>
-    <div class="intro-projector-glow"></div>
-    <div class="intro-film-grain"></div>
+  <div class="intro-screen" id="introScreen" role="dialog" aria-modal="true" aria-label="Siravis Web Studio Intro">
+    <div class="letterbox-top"></div>
+    <div class="letterbox-bottom"></div>
+    <div class="intro-glow"></div>
 
-    <div class="intro-stage">
-      <div class="reel-ring">
-        <div class="reel-monogram">S</div>
-      </div>
-
-      <div class="intro-scene-tag">Siravis Digital Ecosystem · Scene 01</div>
-      <h2 class="intro-main-title">
-        SIRAVIS <span class="editorial-italic">Web Studio</span>
+    <div class="intro-content">
+      <div class="intro-eyebrow">Siravis Web Studio · Opening Sequence</div>
+      <h2 class="intro-title">
+        CRAFTING <span class="font-serif-italic">Living</span> WEBSITES
       </h2>
-      <p class="intro-tagline">
-        Where cinematic motion, architectural design, and interactive storytelling meet on the web.
+      <p class="intro-desc">
+        Custom websites, fluid motion choreography, and modern digital experiences built to elevate your brand.
       </p>
 
-      <div class="intro-timeline-box">
-        <div class="intro-timeline-head">
-          <span>OPENING SEQUENCE</span>
+      <div class="intro-meter">
+        <div class="intro-meter-top">
+          <span>LOADING STUDIO STAGE</span>
           <span id="introPct">0%</span>
         </div>
         <div class="intro-track">
@@ -1208,40 +1018,39 @@
         </div>
       </div>
 
-      <div class="intro-cta-row">
-        <button class="btn btn-cinema" id="openExperienceBtn" type="button">Enter Experience →</button>
+      <div class="intro-btn-wrap">
+        <button class="btn btn-gold" id="enterBtn" type="button">Enter Website →</button>
       </div>
     </div>
   </div>
 
-  <div class="top-progress" id="topProgress"></div>
-  <canvas id="starfieldCanvas"></canvas>
+  <div class="scroll-line" id="scrollLine"></div>
+  <canvas id="ambientCanvas"></canvas>
 
-  <div class="cinema-backdrop" id="cinemaBackdrop" aria-hidden="true">
-    <div class="light-beam beam-1"></div>
-    <div class="light-beam beam-2"></div>
-    <div class="light-beam beam-3"></div>
+  <div class="parallax-lights" aria-hidden="true">
+    <div class="spot-light light-one"></div>
+    <div class="spot-light light-two"></div>
+    <div class="spot-light light-three"></div>
   </div>
 
   <header>
-    <div class="wrap nav">
+    <div class="container nav">
       <a href="#" class="brand">
-        <div class="brand-mark">S</div>
+        <div class="brand-sq">S</div>
         <div>
-          <span class="display-font">Siravis Web Studio</span>
-          <span class="brand-sub">Cinematic Web &amp; Motion</span>
+          <span class="font-display">Siravis Web Studio</span>
+          <span class="brand-tag">Website Design &amp; Engineering</span>
         </div>
       </a>
 
-      <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
+      <button class="burger" id="burgerBtn" aria-label="Toggle Navigation">☰</button>
 
-      <nav class="nav-links" id="navLinks">
-        <a href="#services">Craft</a>
-        <a href="#work">Showreel</a>
-        <a href="#process">Direction</a>
-        <a href="#ecosystem">Ecosystem</a>
-        <button class="replay-trigger" id="replayBtn" type="button">Replay Intro</button>
-        <a href="#contact" class="btn btn-primary">Begin a Commission</a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="#services">Services</a>
+        <a href="#projects">Our Projects</a>
+        <a href="#contact">Contact</a>
+        <button class="replay-link" id="replayIntroBtn" type="button">Replay Intro</button>
+        <a href="#contact" class="btn btn-primary">Get a Website</a>
       </nav>
     </div>
   </header>
@@ -1249,335 +1058,268 @@
   <main>
     <!-- Hero -->
     <section class="hero">
-      <div class="wrap hero-layout">
-        <div class="act-reveal from-left visible">
-          <div class="kicker-pill">
-            <span>✦</span>
-            <span>Siravis Web Studio · Flagship Digital Production</span>
-          </div>
-
-          <h1>
-            Websites that feel like a <span class="hero-shift-word" id="shiftWord">cinema reel</span>.
-          </h1>
-
-          <p>
-            Siravis Web Studio crafts atmospheric websites, fluid scroll choreography, and interactive prototypes engineered to make every visitor feel the craft behind the screen.
-          </p>
-
-          <div class="hero-cta-group">
-            <a href="#work" class="btn btn-primary">Watch Showreel Builds</a>
-            <a href="#contact" class="btn btn-ghost">Start a Project</a>
-          </div>
-
-          <div class="hero-pillars">
-            <div class="pillar-box">
-              <div class="num">Fluid Motion</div>
-              <div class="cap">Scroll depth &amp; spatial transitions</div>
-            </div>
-            <div class="pillar-box">
-              <div class="num">Bespoke UI</div>
-              <div class="cap">Tailored visual identity &amp; polish</div>
-            </div>
-            <div class="pillar-box">
-              <div class="num">Rapid Craft</div>
-              <div class="cap">Concept to interactive build fast</div>
-            </div>
-          </div>
+      <div class="container">
+        <div class="hero-top-tag">
+          <span>✦</span>
+          <span>Siravis Web Studio · Bespoke Website Creation</span>
         </div>
 
-        <!-- Interactive Cinema Preview -->
-        <div class="reel-frame act-reveal from-right visible" id="reelFrame">
-          <div class="reel-inner">
-            <div class="reel-header">
-              <div class="reel-tabs" role="tablist" aria-label="Reel Preview Modes">
-                <button class="reel-tab active" data-reel="aperture">Aperture</button>
-                <button class="reel-tab" data-reel="wave">Motion Wave</button>
-                <button class="reel-tab" data-reel="horizon">Parallax Grid</button>
-              </div>
-              <span style="font-size: 0.72rem; color: #fcd34d; font-weight: 700;">● REEL 01</span>
+        <h1>
+          We build <span class="hero-dynamic-word" id="heroWord">cinematic</span> websites that turn visitors into clients.
+        </h1>
+
+        <p class="hero-sub">
+          Siravis Web Studio designs and builds custom websites, responsive brand platforms, and interactive web experiences with continuous motion and clean engineering.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-gold">View Our Projects</a>
+          <a href="#services" class="btn btn-outline">Explore Services</a>
+        </div>
+
+        <!-- Interactive Website Build Pipeline -->
+        <div class="build-banner">
+          <div class="banner-head">
+            <div>
+              <span class="sec-kicker" style="margin-bottom: 4px;">Live Build Blueprint</span>
+              <h2 style="font-size: 1.28rem;">How We Craft Every Website</h2>
             </div>
 
-            <div class="reel-viewport">
-              <div class="reel-scene active" id="reel-aperture">
-                <div class="aperture-ring ap-2"></div>
-                <div class="aperture-ring ap-1"></div>
-                <div class="scene-card">
-                  <strong>SIRAVIS WEB STUDIO</strong>
-                  <small>Cinematic Front-End Craft</small>
-                </div>
-              </div>
-
-              <div class="reel-scene" id="reel-wave">
-                <div class="spectrum" aria-hidden="true">
-                  <span></span><span></span><span></span><span></span>
-                  <span></span><span></span><span></span><span></span>
-                </div>
-              </div>
-
-              <div class="reel-scene" id="reel-horizon">
-                <div class="horizon-tracks">
-                  <div class="scene-card">
-                    <strong>DEPTH &amp; PACE</strong>
-                    <small>Layered Scroll Choreography</small>
-                  </div>
-                </div>
-              </div>
+            <div class="stage-selector" role="tablist" aria-label="Highlight Build Stage">
+              <button class="stage-chip active" data-stage="0">01 Discovery</button>
+              <button class="stage-chip" data-stage="1">02 UI &amp; Motion</button>
+              <button class="stage-chip" data-stage="2">03 Responsive Code</button>
+              <button class="stage-chip" data-stage="3">04 Launch</button>
             </div>
+          </div>
 
-            <div class="reel-meta">
-              <div class="reel-meta-item">
-                <div class="k">Mood &amp; Tone</div>
-                <div class="v">Nocturnal Studio &amp; Gold</div>
-              </div>
-              <div class="reel-meta-item">
-                <div class="k">Experience</div>
-                <div class="v">Scroll &amp; Cursor Reactive</div>
-              </div>
+          <div class="blueprint-grid" id="blueprintGrid">
+            <div class="blueprint-step highlighted" data-step="0">
+              <span class="step-idx">01 · STRATEGY</span>
+              <h3>Brand &amp; Goal Mapping</h3>
+              <p>We structure your pages around clear messaging, fast navigation, and real business goals.</p>
+            </div>
+            <div class="blueprint-step" data-step="1">
+              <span class="step-idx">02 · DESIGN</span>
+              <h3>Visual &amp; Motion Craft</h3>
+              <p>Custom layouts, typography, and fluid animations tailored to match your brand character.</p>
+            </div>
+            <div class="blueprint-step" data-step="2">
+              <span class="step-idx">03 · BUILD</span>
+              <h3>Responsive Front-End</h3>
+              <p>Smooth transitions and clean layouts engineered for desktop, tablet, and mobile screens.</p>
+            </div>
+            <div class="blueprint-step" data-step="3">
+              <span class="step-idx">04 · DELIVERY</span>
+              <h3>Polished &amp; Live</h3>
+              <p>Tested across viewports and delivered ready to connect visitors, leads, and inquiries.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Film Strip Cue Band -->
-    <div class="film-strip-band" aria-hidden="true">
-      <div class="film-strip-track">
-        <div class="film-cue"><span class="gem">◆</span> Cinematic Web Experiences</div>
-        <div class="film-cue"><span class="gem">◆</span> Scroll-Driven Parallax Depth</div>
-        <div class="film-cue"><span class="gem">◆</span> Interactive Brand Prototypes</div>
-        <div class="film-cue"><span class="gem">◆</span> AI &amp; Media Interfaces</div>
-        <div class="film-cue"><span class="gem">◆</span> Siravis Digital Ecosystem</div>
-        <div class="film-cue"><span class="gem">◆</span> Cinematic Web Experiences</div>
-        <div class="film-cue"><span class="gem">◆</span> Scroll-Driven Parallax Depth</div>
-        <div class="film-cue"><span class="gem">◆</span> Interactive Brand Prototypes</div>
-        <div class="film-cue"><span class="gem">◆</span> AI &amp; Media Interfaces</div>
-        <div class="film-cue"><span class="gem">◆</span> Siravis Digital Ecosystem</div>
+    <!-- Continuous Motion Ticker -->
+    <div class="ticker-bar" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-item"><span class="mark">◆</span> Custom Business Websites</div>
+        <div class="ticker-item"><span class="mark">◆</span> Interactive Landing Pages</div>
+        <div class="ticker-item"><span class="mark">◆</span> Storefront &amp; Catalog UI</div>
+        <div class="ticker-item"><span class="mark">◆</span> Fluid Scroll &amp; Hover Motion</div>
+        <div class="ticker-item"><span class="mark">◆</span> Mobile-First Responsive Design</div>
+        <div class="ticker-item"><span class="mark">◆</span> Custom Business Websites</div>
+        <div class="ticker-item"><span class="mark">◆</span> Interactive Landing Pages</div>
+        <div class="ticker-item"><span class="mark">◆</span> Storefront &amp; Catalog UI</div>
+        <div class="ticker-item"><span class="mark">◆</span> Fluid Scroll &amp; Hover Motion</div>
+        <div class="ticker-item"><span class="mark">◆</span> Mobile-First Responsive Design</div>
       </div>
     </div>
 
-    <!-- Craft / Services -->
+    <!-- Services -->
     <section id="services">
-      <div class="wrap">
-        <div class="act-head act-reveal">
-          <span class="act-label">Act I · The Craft</span>
-          <h2>Every Scroll Unfolds Like a Scene</h2>
-          <p>We shape typography, light, spacing, and motion into cohesive web experiences built to hold attention effortlessly.</p>
+      <div class="container">
+        <div class="sec-head motion-reveal">
+          <span class="sec-kicker">What We Do</span>
+          <h2>Website Services Built to Stand Out</h2>
+          <p>Whether you need a flagship brand website, a high-converting launch page, or an interactive prototype, we build with purpose and polish.</p>
         </div>
 
         <div class="grid-3">
-          <div class="cinema-card act-reveal" style="--d: 0ms;">
-            <div class="icon-badge">🎬</div>
-            <h3>Flagship Web Experiences</h3>
-            <p>Atmospheric, high-contrast websites with smooth spatial transitions and responsive layouts across every device.</p>
+          <div class="studio-card motion-reveal" style="--delay: 0ms;">
+            <div class="card-glyph">🌐</div>
+            <h3>Custom Brand Websites</h3>
+            <p>Tailor-made websites with distinct visual identity, smooth section transitions, and clear structure that builds trust.</p>
           </div>
 
-          <div class="cinema-card act-reveal" style="--d: 140ms;">
-            <div class="icon-badge">✦</div>
-            <h3>Interactive Prototypes</h3>
-            <p>Clickable product concepts, storefront journeys, and UI demos that let audiences experience an idea firsthand.</p>
+          <div class="studio-card motion-reveal" style="--delay: 120ms;">
+            <div class="card-glyph">⚡</div>
+            <h3>Landing Pages &amp; Funnels</h3>
+            <p>Focused, high-impact pages crafted for product launches, campaigns, services, and lead generation.</p>
           </div>
 
-          <div class="cinema-card act-reveal" style="--d: 280ms;">
-            <div class="icon-badge">◈</div>
-            <h3>Motion &amp; Visual Identity</h3>
-            <p>Layered light gradients, reactive surfaces, and deliberate pacing that give a brand unmistakable presence.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Showreel / Work -->
-    <section id="work">
-      <div class="wrap">
-        <div class="act-head act-reveal">
-          <span class="act-label">Act II · Selected Productions</span>
-          <h2>Showreel Builds &amp; Concepts</h2>
-          <p>Filter across disciplines to explore web architectures across the Siravis creative and software ecosystem.</p>
-        </div>
-
-        <div class="filter-bar act-reveal">
-          <button class="filter-pill active" data-filter="all">All Productions</button>
-          <button class="filter-pill" data-filter="web">Web &amp; Storefronts</button>
-          <button class="filter-pill" data-filter="ai">AI Interfaces</button>
-          <button class="filter-pill" data-filter="ecosystem">Ecosystem</button>
-        </div>
-
-        <div class="grid-2" id="showreelGrid">
-          <article class="cinema-card showreel-card act-reveal" data-cat="ecosystem" style="--d: 0ms;">
-            <div class="work-top">
-              <span class="work-badge">Flagship Hub</span>
-              <span style="font-size: 0.78rem; color: var(--ink-soft);">Siravis Core</span>
-            </div>
-            <h3>Siravis Digital Platform</h3>
-            <p>Unified brand hub bringing together Siravis AI, Siravis Animation, Siravis Web Studio, and Siravis Apps.</p>
-            <div class="tag-group">
-              <span class="tag-item">Editorial UI</span>
-              <span class="tag-item">Parallax Motion</span>
-              <span class="tag-item">Responsive</span>
-            </div>
-          </article>
-
-          <article class="cinema-card showreel-card act-reveal" data-cat="ai" style="--d: 120ms;">
-            <div class="work-top">
-              <span class="work-badge">AI Experience</span>
-              <span style="font-size: 0.78rem; color: var(--ink-soft);">Interactive</span>
-            </div>
-            <h3>Siravis AI Web Interface</h3>
-            <p>Focused, atmospheric interface crafted for prompt workflows, clear hierarchy, and responsive states.</p>
-            <div class="tag-group">
-              <span class="tag-item">Interactive UI</span>
-              <span class="tag-item">Nocturnal Theme</span>
-              <span class="tag-item">Fast States</span>
-            </div>
-          </article>
-
-          <article class="cinema-card showreel-card act-reveal" data-cat="web" style="--d: 240ms;">
-            <div class="work-top">
-              <span class="work-badge">Storefront UI</span>
-              <span style="font-size: 0.78rem; color: var(--ink-soft);">Commercial</span>
-            </div>
-            <h3>Supermarket Storefront Prototype</h3>
-            <p>Modern shopping experience featuring clean product grids, category filtering, and interactive cart states.</p>
-            <div class="tag-group">
-              <span class="tag-item">Product Grid</span>
-              <span class="tag-item">Cart Flow</span>
-              <span class="tag-item">Mobile Ready</span>
-            </div>
-          </article>
-
-          <article class="cinema-card showreel-card act-reveal" data-cat="web" style="--d: 360ms;">
-            <div class="work-top">
-              <span class="work-badge">Creator Showcase</span>
-              <span style="font-size: 0.78rem; color: var(--ink-soft);">Signature</span>
-            </div>
-            <h3>Creator &amp; Studio Showcases</h3>
-            <p>High-impact landing experiences designed for storytellers, studios, and brands seeking a bold stage.</p>
-            <div class="tag-group">
-              <span class="tag-item">Custom Type</span>
-              <span class="tag-item">Scroll Depth</span>
-              <span class="tag-item">High Contrast</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Process / Direction -->
-    <section id="process">
-      <div class="wrap">
-        <div class="act-head act-reveal">
-          <span class="act-label">Act III · Creative Direction</span>
-          <h2>How Every Build Takes Shape</h2>
-          <p>A disciplined four-stage process turning raw vision into a polished, live digital experience.</p>
-        </div>
-
-        <div class="grid-4">
-          <div class="cinema-card act-reveal" style="--d: 0ms;">
-            <span class="act-marker">SCENE 01 / VISION</span>
-            <h3>Set the Atmosphere</h3>
-            <p>Define the visual mood, pacing, and narrative arc before writing a line of interface code.</p>
-          </div>
-          <div class="cinema-card act-reveal" style="--d: 110ms;">
-            <span class="act-marker">SCENE 02 / STRUCTURE</span>
-            <h3>Build the Blueprint</h3>
-            <p>Shape responsive sections, clear hierarchy, and interactive user journeys early.</p>
-          </div>
-          <div class="cinema-card act-reveal" style="--d: 220ms;">
-            <span class="act-marker">SCENE 03 / MOTION</span>
-            <h3>Choreograph Depth</h3>
-            <p>Refine scroll reveals, light layers, and hover responses so every interaction feels intentional.</p>
-          </div>
-          <div class="cinema-card act-reveal" style="--d: 330ms;">
-            <span class="act-marker">SCENE 04 / PREMIERE</span>
-            <h3>Launch &amp; Refine</h3>
-            <p>Deliver a crisp, responsive web experience ready to share with audiences and clients.</p>
+          <div class="studio-card motion-reveal" style="--delay: 240ms;">
+            <div class="card-glyph">🛒</div>
+            <h3>Storefronts &amp; Interactive UI</h3>
+            <p>Responsive product showcases, interactive catalogs, and smooth front-end interfaces designed for effortless browsing.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Ecosystem -->
-    <section id="ecosystem">
-      <div class="wrap">
-        <div class="act-head act-reveal">
-          <span class="act-label">Act IV · The Ecosystem</span>
-          <h2>Connected Across Siravis</h2>
-          <p>Siravis Web Studio is the web craft division inside a wider creative and software ecosystem.</p>
+    <!-- Our Projects -->
+    <section id="projects">
+      <div class="container">
+        <div class="sec-head motion-reveal">
+          <span class="sec-kicker">Portfolio</span>
+          <h2>Our Projects</h2>
+          <p>Explore sample web builds and interactive concepts created across different industries and layouts.</p>
         </div>
 
-        <div class="grid-2">
-          <div class="cinema-card act-reveal" style="--d: 0ms;">
-            <span class="act-marker">WEB CRAFT</span>
-            <h3>Siravis Web Studio</h3>
-            <p>Cinematic websites, responsive front-ends, and interactive prototypes built with care and speed.</p>
-          </div>
-          <div class="cinema-card act-reveal" style="--d: 120ms;">
-            <span class="act-marker">INTELLIGENCE</span>
-            <h3>Siravis AI</h3>
-            <p>AI tools, experiments, and interactive web workflows shaped through continuous iteration.</p>
-          </div>
-          <div class="cinema-card act-reveal" style="--d: 240ms;">
-            <span class="act-marker">VISUAL STORYTELLING</span>
-            <h3>Siravis Animation</h3>
-            <p>Animated shorts, comedy stories, and visual direction crafted with strong rhythm and hooks.</p>
-          </div>
-          <div class="cinema-card act-reveal" style="--d: 360ms;">
-            <span class="act-marker">SOFTWARE &amp; TOOLS</span>
-            <h3>Siravis Apps</h3>
-            <p>Practical tools, browser concepts, and lightweight apps built with a maker's touch.</p>
-          </div>
+        <div class="filter-tabs motion-reveal">
+          <button class="filter-tab active" data-proj="all">All Projects</button>
+          <button class="filter-tab" data-proj="commerce">Storefronts</button>
+          <button class="filter-tab" data-proj="brand">Brand &amp; Web</button>
+          <button class="filter-tab" data-proj="interactive">Interactive</button>
+        </div>
+
+        <div class="grid-2" id="projectsList">
+          <article class="studio-card proj-card motion-reveal slide-x-left" data-group="commerce" style="--delay: 0ms;">
+            <div class="proj-top">
+              <span class="proj-type">E-Commerce UI</span>
+              <span style="font-size: 0.78rem; color: var(--muted);">Retail Concept</span>
+            </div>
+            <h3>Modern Storefront &amp; Cart Experience</h3>
+            <p>Clean multi-category product layout with responsive cards, search/filter flow, and interactive shopping cart controls.</p>
+            <div class="proj-tags">
+              <span class="proj-tag">Responsive Grid</span>
+              <span class="proj-tag">Cart Flow</span>
+              <span class="proj-tag">Fast UI</span>
+            </div>
+          </article>
+
+          <article class="studio-card proj-card motion-reveal slide-x-right" data-group="brand" style="--delay: 120ms;">
+            <div class="proj-top">
+              <span class="proj-type">Brand Showcase</span>
+              <span style="font-size: 0.78rem; color: var(--muted);">Studio Build</span>
+            </div>
+            <h3>Creative Agency &amp; Portfolio Site</h3>
+            <p>High-contrast dark editorial website featuring animated typography, scroll choreography, and structured service showcases.</p>
+            <div class="proj-tags">
+              <span class="proj-tag">Motion UI</span>
+              <span class="proj-tag">Custom Layout</span>
+              <span class="proj-tag">Mobile Ready</span>
+            </div>
+          </article>
+
+          <article class="studio-card proj-card motion-reveal slide-x-left" data-group="interactive" style="--delay: 220ms;">
+            <div class="proj-top">
+              <span class="proj-type">Interactive Web</span>
+              <span style="font-size: 0.78rem; color: var(--muted);">Prototype</span>
+            </div>
+            <h3>Interactive Product &amp; Feature Explorer</h3>
+            <p>Dynamic single-page experience letting users switch live states, inspect workflows, and test ideas visually before launch.</p>
+            <div class="proj-tags">
+              <span class="proj-tag">Live States</span>
+              <span class="proj-tag">Smooth Transitions</span>
+              <span class="proj-tag">Clean UX</span>
+            </div>
+          </article>
+
+          <article class="studio-card proj-card motion-reveal slide-x-right" data-group="brand" style="--delay: 320ms;">
+            <div class="proj-top">
+              <span class="proj-type">Service Platform</span>
+              <span style="font-size: 0.78rem; color: var(--muted);">Client Ready</span>
+            </div>
+            <h3>Service &amp; Inquiry Launch Site</h3>
+            <p>Conversion-focused website pairing clear service tiers, social proof blocks, and streamlined project inquiry forms.</p>
+            <div class="proj-tags">
+              <span class="proj-tag">Lead Capture</span>
+              <span class="proj-tag">Clear Hierarchy</span>
+              <span class="proj-tag">Cross-Device</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Founder & Contact -->
+    <!-- Contact & Social Media -->
     <section id="contact">
-      <div class="wrap founder-layout">
-        <div class="director-panel act-reveal from-left">
-          <span class="act-label">Founder &amp; Vision</span>
-          <div class="director-role">Founder &amp; CEO — Siravis</div>
-          <h2 style="font-size: 2.1rem; margin-bottom: 12px;">Amiru Chanthila</h2>
-          <p style="color: #e2e8f0; margin-bottom: 14px;">
-            Leading Siravis with a builder's vision—bringing together web craft, visual storytelling, and interactive products into one cohesive studio identity.
+      <div class="container contact-split">
+        <div class="contact-info-box motion-reveal slide-x-left">
+          <span class="sec-kicker">Connect With Us</span>
+          <h2 style="font-size: 2rem; margin-bottom: 10px;">Contact &amp; Socials</h2>
+          <p style="color: #cbd5e1; font-size: 0.95rem;">
+            Ready to build a website that makes your brand stand out? Reach out directly or follow our updates on social media.
           </p>
-          <p style="color: var(--ink-soft); font-size: 0.94rem;">
-            Every Siravis Web Studio production aims to feel refined, responsive, and memorable from the opening frame to the final scroll.
-          </p>
+
+          <div class="contact-list">
+            <div class="contact-row">
+              <div>
+                <span class="lbl">Studio Email</span>
+                <strong>hello@siraviswebstudio.com</strong>
+              </div>
+              <a href="mailto:hello@siraviswebstudio.com" class="btn btn-outline" style="padding: 8px 13px; font-size: 0.8rem;">Email</a>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <span class="lbl">Direct Inquiry / Messaging</span>
+                <strong>Siravis Web Studio Desk</strong>
+              </div>
+              <span style="font-size: 0.78rem; color: #fcd34d; font-weight: 600;">Fast Response</span>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <span class="lbl">Location &amp; Reach</span>
+                <strong>Global Remote · Colombo, LK</strong>
+              </div>
+              <span style="font-size: 0.78rem; color: #67e8f9; font-weight: 600;">Worldwide</span>
+            </div>
+          </div>
+
+          <span class="sec-kicker" style="margin-bottom: 10px;">Social Media</span>
+          <div class="social-row">
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-pill">▶ YouTube</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-pill">◎ Instagram</a>
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-pill">𝕏 X / Twitter</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill">in LinkedIn</a>
+          </div>
         </div>
 
-        <div class="cinema-card act-reveal from-right" style="--d: 140ms;">
-          <span class="act-label">Commission a Build</span>
-          <h3 style="font-size: 1.45rem; margin-bottom: 6px;">Start a Production</h3>
-          <p style="margin-bottom: 18px;">Share your vision for a flagship website, brand showcase, or interactive prototype.</p>
+        <div class="studio-card motion-reveal slide-x-right" style="--delay: 120ms;">
+          <span class="sec-kicker">Start Your Website</span>
+          <h3 style="font-size: 1.42rem; margin-bottom: 6px;">Request a Website Build</h3>
+          <p style="margin-bottom: 18px;">Tell us about the website you want to create and your goals.</p>
 
-          <form id="commissionForm">
-            <div class="form-field">
-              <label for="cName">Your Name</label>
-              <input id="cName" type="text" placeholder="Your name" required />
+          <form id="websiteInquiryForm">
+            <div class="field-wrap">
+              <label for="uName">Your Name</label>
+              <input id="uName" type="text" placeholder="Enter your name" required />
             </div>
 
-            <div class="form-field">
-              <label for="cEmail">Email Address</label>
-              <input id="cEmail" type="email" placeholder="you@example.com" required />
+            <div class="field-wrap">
+              <label for="uEmail">Email Address</label>
+              <input id="uEmail" type="email" placeholder="you@example.com" required />
             </div>
 
-            <div class="form-field">
-              <label for="cScope">Production Type</label>
-              <select id="cScope">
-                <option value="Cinematic Flagship Website">Cinematic Flagship Website</option>
-                <option value="Interactive Prototype">Interactive Prototype</option>
-                <option value="Brand & Storefront Experience">Brand &amp; Storefront Experience</option>
-                <option value="AI Web Interface">AI Web Interface</option>
+            <div class="field-wrap">
+              <label for="uService">Website Type</label>
+              <select id="uService">
+                <option value="Custom Brand Website">Custom Brand Website</option>
+                <option value="Landing Page / Campaign Site">Landing Page / Campaign Site</option>
+                <option value="Storefront / Catalog UI">Storefront / Catalog UI</option>
+                <option value="Interactive Web Prototype">Interactive Web Prototype</option>
               </select>
             </div>
 
-            <div class="form-field">
-              <label for="cBrief">Creative Brief</label>
-              <textarea id="cBrief" placeholder="Tell us about the mood, features, and experience you want to create..."></textarea>
+            <div class="field-wrap">
+              <label for="uDetails">Project Details</label>
+              <textarea id="uDetails" placeholder="Share what your business or brand does, pages needed, and style vibe..."></textarea>
             </div>
 
-            <button type="submit" class="btn btn-cinema">Prepare Creative Brief</button>
-            <div class="brief-note" id="briefNote" role="status"></div>
+            <button type="submit" class="btn btn-gold">Send Project Brief</button>
+            <div class="form-feedback" id="formFeedback" role="status"></div>
           </form>
         </div>
       </div>
@@ -1585,250 +1327,234 @@
   </main>
 
   <footer>
-    <div class="wrap footer-row">
+    <div class="container footer-inner">
       <div>
-        <strong class="display-font" style="color: var(--ink);">Siravis Web Studio</strong> · Founded by Amiru Chanthila
+        <strong class="font-display" style="color: var(--text);">Siravis Web Studio</strong> · Custom Website Design &amp; Development
       </div>
-      <div>Siravis Digital Ecosystem</div>
+      <div>All Rights Reserved</div>
     </div>
   </footer>
 
   <script>
-    // 1. Slower Cinematic Intro Sequence
-    const cinemaIntro = document.getElementById('cinemaIntro');
+    // 1. Slow Cinematic Intro
+    const introScreen = document.getElementById('introScreen');
     const introFill = document.getElementById('introFill');
     const introPct = document.getElementById('introPct');
-    const openExperienceBtn = document.getElementById('openExperienceBtn');
-    const replayBtn = document.getElementById('replayBtn');
+    const enterBtn = document.getElementById('enterBtn');
+    const replayIntroBtn = document.getElementById('replayIntroBtn');
 
-    let introProgress = 0;
-    let introInterval = null;
+    let pctValue = 0;
+    let timerId = null;
 
-    function finishIntro() {
-      clearInterval(introInterval);
-      introProgress = 100;
+    function closeIntro() {
+      clearInterval(timerId);
+      pctValue = 100;
       introFill.style.width = '100%';
       introPct.textContent = '100%';
       setTimeout(() => {
-        cinemaIntro.classList.add('exit');
-        document.body.classList.remove('cinema-locked');
+        introScreen.classList.add('hide');
+        document.body.classList.remove('intro-active');
       }, 280);
     }
 
-    function runIntro() {
-      introProgress = 0;
+    function playIntro() {
+      pctValue = 0;
       introFill.style.width = '0%';
       introPct.textContent = '0%';
-      cinemaIntro.classList.remove('exit');
-      document.body.classList.add('cinema-locked');
+      introScreen.classList.remove('hide');
+      document.body.classList.add('intro-active');
 
-      clearInterval(introInterval);
-      // Slower progression (~5.2 seconds total so the opening title & atmosphere breathe)
-      introInterval = setInterval(() => {
-        introProgress += 2;
-        if (introProgress >= 100) {
-          introProgress = 100;
-          clearInterval(introInterval);
-          setTimeout(finishIntro, 520);
+      clearInterval(timerId);
+      // ~5.5 seconds smooth cinematic progression
+      timerId = setInterval(() => {
+        pctValue += 2;
+        if (pctValue >= 100) {
+          pctValue = 100;
+          clearInterval(timerId);
+          setTimeout(closeIntro, 550);
         }
-        introFill.style.width = `${introProgress}%`;
-        introPct.textContent = `${introProgress}%`;
-      }, 105);
+        introFill.style.width = `${pctValue}%`;
+        introPct.textContent = `${pctValue}%`;
+      }, 110);
     }
 
-    openExperienceBtn.addEventListener('click', finishIntro);
-    replayBtn.addEventListener('click', () => {
+    enterBtn.addEventListener('click', closeIntro);
+    replayIntroBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'instant' });
-      runIntro();
+      playIntro();
     });
 
-    runIntro();
+    playIntro();
 
-    // 2. Scroll Progress & Parallax Depth
-    const topProgress = document.getElementById('topProgress');
+    // 2. Continuous Scroll Progress & Parallax Lights
     const rootStyle = document.documentElement.style;
-
     window.addEventListener('scroll', () => {
       const sy = window.scrollY;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = maxScroll > 0 ? Math.min(Math.max(sy / maxScroll, 0), 1) : 0;
-      rootStyle.setProperty('--scroll-ratio', ratio.toFixed(4));
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(Math.max(sy / max, 0), 1) : 0;
+      rootStyle.setProperty('--scroll-p', ratio.toFixed(4));
       rootStyle.setProperty('--scroll-pct', `${(ratio * 100).toFixed(2)}%`);
     }, { passive: true });
 
-    // 3. Ambient Star / Dust Field Canvas
-    const starCanvas = document.getElementById('starfieldCanvas');
-    const sCtx = starCanvas.getContext('2d');
-    let stars = [];
-    const pointer = { x: -9999, y: -9999 };
+    // 3. Continuous Ambient Canvas Motion
+    const ambCanvas = document.getElementById('ambientCanvas');
+    const aCtx = ambCanvas.getContext('2d');
+    let nodes = [];
+    const mouse = { x: -9999, y: -9999 };
 
-    function setupStars() {
-      starCanvas.width = window.innerWidth;
-      starCanvas.height = window.innerHeight;
-      const count = Math.min(72, Math.floor((starCanvas.width * starCanvas.height) / 21000));
-      stars = Array.from({ length: count }, () => ({
-        x: Math.random() * starCanvas.width,
-        y: Math.random() * starCanvas.height,
-        vx: (Math.random() - 0.5) * 0.32,
-        vy: (Math.random() - 0.5) * 0.32,
-        r: Math.random() * 1.6 + 0.6,
-        warm: Math.random() > 0.72
+    function resizeAmbient() {
+      ambCanvas.width = window.innerWidth;
+      ambCanvas.height = window.innerHeight;
+      const total = Math.min(68, Math.floor((ambCanvas.width * ambCanvas.height) / 22000));
+      nodes = Array.from({ length: total }, () => ({
+        x: Math.random() * ambCanvas.width,
+        y: Math.random() * ambCanvas.height,
+        vx: (Math.random() - 0.5) * 0.36,
+        vy: (Math.random() - 0.5) * 0.36,
+        r: Math.random() * 1.7 + 0.7
       }));
     }
 
-    window.addEventListener('resize', setupStars);
+    window.addEventListener('resize', resizeAmbient);
     window.addEventListener('pointermove', (e) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
     }, { passive: true });
 
-    setupStars();
+    resizeAmbient();
 
-    function animateStars() {
-      sCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+    function loopAmbient() {
+      aCtx.clearRect(0, 0, ambCanvas.width, ambCanvas.height);
 
-      for (let i = 0; i < stars.length; i++) {
-        const a = stars[i];
-        a.x += a.vx;
-        a.y += a.vy;
+      for (let i = 0; i < nodes.length; i++) {
+        const p = nodes[i];
+        p.x += p.vx;
+        p.y += p.vy;
 
-        if (a.x < 0 || a.x > starCanvas.width) a.vx *= -1;
-        if (a.y < 0 || a.y > starCanvas.height) a.vy *= -1;
+        if (p.x < 0 || p.x > ambCanvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > ambCanvas.height) p.vy *= -1;
 
-        const dx = pointer.x - a.x;
-        const dy = pointer.y - a.y;
-        const d = Math.hypot(dx, dy);
-        if (d < 140 && d > 1) {
-          a.x += (dx / d) * 0.35;
-          a.y += (dy / d) * 0.35;
+        const dx = mouse.x - p.x;
+        const dy = mouse.y - p.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 145 && dist > 1) {
+          p.x += (dx / dist) * 0.35;
+          p.y += (dy / dist) * 0.35;
         }
 
-        sCtx.beginPath();
-        sCtx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        sCtx.fillStyle = a.warm ? 'rgba(251, 191, 36, 0.55)' : 'rgba(56, 189, 248, 0.52)';
-        sCtx.fill();
+        aCtx.beginPath();
+        aCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        aCtx.fillStyle = 'rgba(56, 189, 248, 0.5)';
+        aCtx.fill();
 
-        for (let j = i + 1; j < stars.length; j++) {
-          const b = stars[j];
-          const dist = Math.hypot(a.x - b.x, a.y - b.y);
-          if (dist < 110) {
-            sCtx.beginPath();
-            sCtx.moveTo(a.x, a.y);
-            sCtx.lineTo(b.x, b.y);
-            sCtx.strokeStyle = `rgba(148, 163, 184, ${(1 - dist / 110) * 0.13})`;
-            sCtx.lineWidth = 1;
-            sCtx.stroke();
+        for (let j = i + 1; j < nodes.length; j++) {
+          const q = nodes[j];
+          const d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < 112) {
+            aCtx.beginPath();
+            aCtx.moveTo(p.x, p.y);
+            aCtx.lineTo(q.x, q.y);
+            aCtx.strokeStyle = `rgba(129, 140, 248, ${(1 - d / 112) * 0.14})`;
+            aCtx.lineWidth = 1;
+            aCtx.stroke();
           }
         }
       }
 
-      requestAnimationFrame(animateStars);
+      requestAnimationFrame(loopAmbient);
     }
-    animateStars();
+    loopAmbient();
 
-    // 4. Hero Word Shift
-    const shiftWord = document.getElementById('shiftWord');
-    const shiftWords = ['cinema reel', 'living stage', 'craft piece', 'bold story'];
-    let shiftIdx = 0;
+    // 4. Hero Kinetic Word Cycle
+    const heroWord = document.getElementById('heroWord');
+    const heroWords = ['cinematic', 'high-impact', 'responsive', 'unforgettable'];
+    let hIdx = 0;
 
     setInterval(() => {
-      shiftWord.style.opacity = '0';
-      shiftWord.style.transform = 'translateY(-8px)';
+      heroWord.style.opacity = '0';
+      heroWord.style.transform = 'translateY(-8px)';
       setTimeout(() => {
-        shiftIdx = (shiftIdx + 1) % shiftWords.length;
-        shiftWord.textContent = shiftWords[shiftIdx];
-        shiftWord.style.opacity = '1';
-        shiftWord.style.transform = 'translateY(0)';
+        hIdx = (hIdx + 1) % heroWords.length;
+        heroWord.textContent = heroWords[hIdx];
+        heroWord.style.opacity = '1';
+        heroWord.style.transform = 'translateY(0)';
       }, 240);
-    }, 2800);
+    }, 2600);
 
-    // 5. Reel Tabs & 3D Tilt
-    const reelTabs = document.querySelectorAll('.reel-tab');
-    const reelScenes = document.querySelectorAll('.reel-scene');
+    // 5. Interactive Build Blueprint Highlighting
+    const stageChips = document.querySelectorAll('.stage-chip');
+    const blueprintSteps = document.querySelectorAll('.blueprint-step');
 
-    reelTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        reelTabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        const id = `reel-${tab.dataset.reel}`;
-        reelScenes.forEach(sc => sc.classList.toggle('active', sc.id === id));
+    stageChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        stageChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const target = chip.dataset.stage;
+        blueprintSteps.forEach(step => {
+          step.classList.toggle('highlighted', step.dataset.step === target);
+        });
       });
     });
 
-    const reelFrame = document.getElementById('reelFrame');
-    if (reelFrame && window.matchMedia('(pointer: fine)').matches) {
-      reelFrame.addEventListener('mousemove', (e) => {
-        const rect = reelFrame.getBoundingClientRect();
-        const rx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ry = (e.clientY - rect.top) / rect.height - 0.5;
-        reelFrame.style.transform = `perspective(1050px) rotateY(${rx * 8}deg) rotateX(${-ry * 8}deg)`;
-      });
-      reelFrame.addEventListener('mouseleave', () => {
-        reelFrame.style.transform = 'perspective(1050px) rotateY(0deg) rotateX(0deg)';
-        reelFrame.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
-      });
-      reelFrame.addEventListener('mouseenter', () => {
-        reelFrame.style.transition = 'transform 0.1s ease-out';
-      });
-    }
-
-    // 6. Card Spotlight Glow
-    document.querySelectorAll('.cinema-card').forEach(card => {
+    // 6. Card Cursor Glow
+    document.querySelectorAll('.studio-card').forEach(card => {
       card.addEventListener('mousemove', (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--lx', `${e.clientX - r.left}px`);
-        card.style.setProperty('--ly', `${e.clientY - r.top}px`);
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--gx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--gy', `${e.clientY - rect.top}px`);
       });
     });
 
-    // 7. Mobile Nav
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
-    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    // 7. Mobile Menu
+    const burgerBtn = document.getElementById('burgerBtn');
+    const navMenu = document.getElementById('navMenu');
+    burgerBtn.addEventListener('click', () => navMenu.classList.toggle('open'));
+    navMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navMenu.classList.remove('open'));
     });
 
-    // 8. Act Scroll Choreography Observer
-    const actEls = document.querySelectorAll('.act-reveal');
-    const actObserver = new IntersectionObserver((entries) => {
+    // 8. Scroll Reveal Choreography
+    const motionEls = document.querySelectorAll('.motion-reveal');
+    const ioObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          actObserver.unobserve(entry.target);
+          entry.target.classList.add('shown');
+          ioObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0.12, rootMargin: '0px 0px -28px 0px' });
 
-    actEls.forEach(el => actObserver.observe(el));
+    motionEls.forEach(el => ioObserver.observe(el));
 
-    // 9. Showreel Filter
-    const filterPills = document.querySelectorAll('.filter-pill');
-    const showreelCards = document.querySelectorAll('.showreel-card');
-    filterPills.forEach(pill => {
-      pill.addEventListener('click', () => {
-        filterPills.forEach(p => p.classList.remove('active'));
-        pill.classList.add('active');
-        const filter = pill.dataset.filter;
-        showreelCards.forEach(card => {
-          const match = filter === 'all' || card.dataset.cat === filter;
-          card.style.display = match ? '' : 'none';
-          if (match) {
-            requestAnimationFrame(() => card.classList.add('visible'));
+    // 9. Our Projects Filter
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const projCards = document.querySelectorAll('.proj-card');
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const group = tab.dataset.proj;
+        projCards.forEach(card => {
+          const visible = group === 'all' || card.dataset.group === group;
+          card.style.display = visible ? '' : 'none';
+          if (visible) {
+            requestAnimationFrame(() => card.classList.add('shown'));
           }
         });
       });
     });
 
-    // 10. Creative Brief Form
-    const commissionForm = document.getElementById('commissionForm');
-    const briefNote = document.getElementById('briefNote');
-    commissionForm.addEventListener('submit', (e) => {
+    // 10. Inquiry Form
+    const websiteInquiryForm = document.getElementById('websiteInquiryForm');
+    const formFeedback = document.getElementById('formFeedback');
+
+    websiteInquiryForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('cName').value.trim();
-      const scope = document.getElementById('cScope').value;
-      briefNote.textContent = `Prepared, ${name}! Your "${scope}" brief is ready—connect your preferred inquiry endpoint or email link whenever you want to receive messages directly.`;
-      commissionForm.reset();
+      const name = document.getElementById('uName').value.trim();
+      const service = document.getElementById('uService').value;
+      formFeedback.textContent = `Thank you, ${name}! Your "${service}" request summary is ready—connect your email or form endpoint to receive submissions directly.`;
+      websiteInquiryForm.reset();
     });
   </script>
 </body>
